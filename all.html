@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>000</title>
+
+    <link href="css/app/bootstrap.min.css" rel="stylesheet">
+    <link href="css/app/jquery.scrollbar.css" rel="stylesheet">
+    <link href="css/app/ion.rangeSlider.min.css" rel="stylesheet">
+    <link href="css/app/swiper.css" rel="stylesheet">
+    <link href="css/fonts.css" rel="stylesheet">
+    <link href="css/global.css?v=20" rel="stylesheet">
+    <link href="css/style.css?v=20" rel="stylesheet">
+    <link href="css/media.css?v=20" rel="stylesheet">
+</head>
+<body class="body-all">
+
+<style>
+    html { width: 100%; }
+
+    body { width: 100%; background: #fff !important; min-height: 100vh; }
+
+    .temp { padding-top: 5.5rem; }
+
+    .temp ul {
+        display: inline-block;
+        margin: 1vh 1vw;
+        padding: 1vw;
+        list-style: none;
+        border: 0.1vw solid #000;
+        vertical-align: top;
+    }
+
+    .temp li h1 {
+        margin: 0 0 1vw;
+        color: #000;
+        font-weight: 400;
+        font-family: Verdana;
+        font-size: 1.75rem;
+        text-decoration: none;
+    }
+
+    .temp li a {
+        display: inline-block;
+        margin-bottom: 0.5vw;
+        padding: 0.15vw 1vw;
+        color: #09f;
+        font-weight: 900;
+        font-family: Verdana;
+        font-size: 1.125rem;
+        text-decoration: none;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 0.25vw;
+    }
+
+    .temp li a.active { background: #9f9; }
+
+    .temp li a:hover { background: rgba(0, 0, 0, 0.25); }
+
+    @media (max-width: 1024px) {
+        .temp li h1 { font-size: 64px; }
+
+        .temp li a { margin-bottom: 12px; font-size: 44px; }
+    }
+
+    @media (max-width: 480px) {
+        .temp li h1 { font-size: 24px; }
+
+        .temp li a { margin-bottom: 12px; font-size: 16px; }
+    }
+</style>
+
+<div class="temp">
+    <ul>
+        <li><h1>Страницы</h1></li>
+        <li><a class="" href="index.html">Главная</a></li>
+        <li><a class="" href="zayavki-1.html">Мои заявки 1</a></li>
+        <li><a class="" href="zayavki-2.html">Мои заявки 2</a></li>
+        <li><a class="" href="zayavka.html">Заявка на участие</a></li>
+        <li><a class="" href="profile.html">Профиль</a></li>
+    </ul>
+    <ul>
+        <li><h1>Попапы формы</h1></li>
+        <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-form-01">Регистрация 1</a></li>
+        <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-form-02">Регистрация 2</a></li>
+        <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-form-03">Авторизация</a></li>
+        <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-form-04">Восстановление пароля</a></li>
+    </ul>
+    <ul>
+        <li><h1>Попапы текстовые</h1></li>
+        <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-text-01">Вам отправлено письмо с логином и паролем. Используйте их для авторизации</a></li>
+        <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-text-02">Вам отправлено письмо с временным паролем. Используйте его для авторизации</a></li>
+    </ul>
+</div>
+
+<!-- <div class="cookie">
+    <p>Для улучшения работы сайта и его взаимодействия с пользователями мы используем файлы cookie. Продолжая работу с сайтом, Вы разрешаете использование cookie-файлов. Вы всегда можете отключить файлы cookie в настройках Вашего браузера.</p>
+    <button class="btn btn-green">Принять</button>
+</div> -->
+
+<div class="modal fade modal-big" id="modal-popup-form-01" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Регистрация</h3>
+                <p class="modal__title-2">Личный кабинет для производителей и продавцов мебели</p>
+                <p class="modal__text">На указанную почту придёт письмо с данными для авторизации в личном кабинете</p>
+                <form>
+                    <div class="form-wrap">
+                        <div class="form-group">
+                            <label class="form-label">Имя*</label>
+                            <input class="form-control" type="text" placeholder="Иван">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Фамилия*</label>
+                            <input class="form-control" type="text" placeholder="Иванов">
+                        </div>
+                    </div>
+                    <div class="form-wrap">
+                        <div class="form-group">
+                            <label class="form-label">Почта*</label>
+                            <input class="form-control" type="text" placeholder="email@mail.ru">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Телефон*</label>
+                            <input class="form-control" type="text" placeholder="+7 (999) 999-99-99">
+                        </div>
+                    </div>
+                    <div class="form-wrap">
+                        <div class="form-group">
+                            <label class="form-label">Компания*</label>
+                            <input class="form-control" type="text" placeholder="Название компании">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Город*</label>
+                            <input class="form-control" type="text" placeholder="Москва">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Номер профиля (ID) на Авито</label>
+                        <div class="form-hint">
+                            <small class="form-hint__text">Как правильно заполнить?  </small>
+                            <div class="form-hint__bubble">
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                            </div>
+                        </div>
+                        <input class="form-control" type="text" placeholder="000 000 000">
+                    </div>
+                    <div class="form-checkbox">
+                        <label><input class="hidden" type="checkbox"><i></i><p>Я даю Cогласие на обработку персональных данных</p></label>
+                    </div>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Отправить</a>
+                    </div>
+                    <div class="form-foot">
+                        <p>Уже зарегистрированы? <a href="">Войти тут</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-popup-form-02" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Регистрация</h3>
+                <p class="modal__title-2">для участия в Народном голосовании</p>
+                <p class="modal__text">На указанную почту придет письмо с данными для авторизации на сайте</p>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Почта*</label>
+                        <input class="form-control" type="text" placeholder="email@mail.ru">
+                    </div>
+                    <div class="form-checkbox">
+                        <label><input class="hidden" type="checkbox"><i></i><p>Я даю Cогласие на обработку персональных данных</p></label>
+                    </div>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Отправить</a>
+                    </div>
+                    <div class="form-foot">
+                        <p>Уже зарегистрированы? <a href="">Войти тут</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-popup-form-03" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Авторизация</h3>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Почта</label>
+                        <input class="form-control" type="text" placeholder="email@mail.ru">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Пароль</label>
+                        <input class="form-control" type="password" placeholder="Введите пароль">
+                    </div>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Войти</a>
+                    </div>
+                    <div class="form-foot">
+                        <a href="">Зарегистрироваться</a>
+                        <a href="">Восстановить пароль</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-popup-form-04" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Восстановление пароля</h3>
+                <p class="modal__text">Введите email, который вы использовали при регистрации</p>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Почта</label>
+                        <input class="form-control" type="text" placeholder="email@mail.ru">
+                    </div>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Восстаноавить</a>
+                    </div>
+                    <div class="form-foot">
+                        <a href="">Зарегистрироваться</a>
+                        <a href="">Войти</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-popup-text-01" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Вам отправлено письмо с&nbsp;логином и&nbsp;паролем. Используйте их&nbsp;для авторизации</h3>
+                <form>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Войти</a>
+                    </div>
+                    <div class="form-foot">
+                        <p>Если вы&nbsp;не&nbsp;получили письмо, пожалуйста, проверьте папку &laquo;спам&raquo;</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-popup-text-02" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Вам отправлено письмо с&nbsp;временным паролем. Используйте его для авторизации</h3>
+                <p class="modal__text">Если вы&nbsp;не&nbsp;получили письмо, пожалуйста, проверьте папку &laquo;спам&raquo;</p>
+                <form>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Войти</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/app/bootstrap.bundle.min.js"></script>
+<script src="js/app/mobile-detect.min.js"></script>
+<script src="js/app/ion.rangeSlider.min.js"></script>
+<script src="js/main.js?v=18"></script>
+
+</body>
+</html>

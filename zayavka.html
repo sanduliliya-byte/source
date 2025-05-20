@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>000</title>
+
+    <link href="css/app/bootstrap.min.css" rel="stylesheet">
+    <link href="css/app/jquery.scrollbar.css" rel="stylesheet">
+    <link href="css/app/select2.min.css" rel="stylesheet">
+    <link href="css/app/swiper.css" rel="stylesheet">
+    <link href="css/fonts.css" rel="stylesheet">
+    <link href="css/global.css?v=0" rel="stylesheet">
+    <link href="css/style.css?v=0" rel="stylesheet">
+    <link href="css/media.css?v=0" rel="stylesheet">
+</head>
+<body>
+
+<header class="header--black">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg">
+            <a class="navbar-logo" href=""><img src="img/svg/logo-b.svg" alt="" width="100"></a>
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <div class="navbar-inner">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="#steps">Этапы конкурса</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#nominations">Номинации</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#jury">Жюри</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Правила</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#faq">Вопрос-ответ</a></li>
+                    </ul>
+                    <div class="profile">
+                        <a class="profile-btn dropdown-toggle" href="#" role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false"></a>
+                        <ul class="profile-menu dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="#">Профиль</a></li>
+                            <li><a class="dropdown-item" href="#">Мои заявки</a></li>
+                            <li><a class="dropdown-item" href="#">Подать заявку на участие</a></li>
+                            <li><a class="dropdown-item" href="#">Общий рейтинг</a></li>
+                            <li><a class="dropdown-item" href="#">Выйти</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="switch navigation"><i></i><i></i><i></i></button>
+        </nav>
+    </div>
+</header>
+
+<main class="main-page">
+    <section class="application-form">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10">
+                    <p class="back-page"><a href="">← Назад</a></p>
+                    <div class="application-form__title">
+                        <h2>Заявка на участие</h2>
+                        <p>Если вы ещё не заполнили анкету участника, сделайте это прямо сейчас!</p>
+                        <p>Каждый участник имеет право подать на Премию неограниченное количество предметов мебели. При этом каждое изделие может быть подано только в одной номинации</p>
+                    </div>
+                    <form action="">
+                        <h3>Анкета участника</h3>
+                        <div class="form-group form-selector form-selector--categoy form-error">
+                            <label class="form-label">Выбрать категорию</label>
+                            <select class="js-example-basic-single js-example--categoy" name="">
+                                <option value="">Выберите вариант из списка</option>
+                                <option value="Lorem">Cотрудничество по производству</option>
+                                <option value="Lorem">Сотрудничество по рекламе</option>
+                                <option value="Lorem">Качество</option>
+                                <option value="Lorem">Другое</option>
+                            </select>
+                            <div class="form-ico">
+                                <i></i>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-selector form-selector--nomination form-checked">
+                            <label class="form-label">Выбрать номинацию</label>
+                            <select class="js-example-basic-single js-example--nomination" name="">
+                                <option value="">Выберите вариант из списка</option>
+                                <option value="Lorem">Cотрудничество по производству</option>
+                                <option value="Lorem">Сотрудничество по рекламе</option>
+                                <option value="Lorem">Качество</option>
+                                <option value="Lorem">Другое</option>
+                            </select>
+                            <div class="form-ico">
+                                <i></i>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Название изделия</label>
+                            <input class="form-control" type="text" placeholder="Введите название">
+                        </div>
+                        <div class="form-group form-error">
+                            <label class="form-label">Команда, участвовавшая в разработке и изготовлении</label>
+                            <div class="form-hint">
+                                <small class="form-hint__text">Формат: ФИО, должность. Не более 10 человек</small>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                            <input class="form-control" type="text" placeholder="Введите ФИО и должности членов команды">
+                            <div class="form-ico">
+                                <i></i>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-radios">
+                            <label class="form-label">Категория стоимости изделия</label>
+                            <div class="form-radio">
+                                <label><input class="hidden" type="radio" name="cash" checked=""><i></i><p>до 30 тыс. рублей</p></label>
+                            </div>
+                            <div class="form-radio">
+                                <label><input class="hidden" type="radio" name="cash"><i></i><p>от 30 до 70 тыс. рублей</p></label>
+                            </div>
+                            <div class="form-radio">
+                                <label><input class="hidden" type="radio" name="cash"><i></i><p>более 70 тыс. рублей</p></label>
+                            </div>
+                        </div>
+                        <div class="form-wrap">
+                            <div class="form-group">
+                                <label class="form-label">Габариты изделия</label>
+                                <div class="form-hint">
+                                    <small class="form-hint__text">Длина x Ширина x Высота, в см.</small>
+                                    <div class="form-hint__bubble">
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                    </div>
+                                </div>
+                                <input class="form-control" type="text" placeholder="Введите габариты">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Вес изделия</label>
+                                <div class="form-hint">
+                                    <small class="form-hint__text">В граммах</small>
+                                    <div class="form-hint__bubble">
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                    </div>
+                                </div>
+                                <input class="form-control" type="text" placeholder="Введите вес">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Уникальные свойства изделия</label>
+                            <div class="form-hint">
+                                <small class="form-hint__text">Что отличает данный предмет мебели или интерьера от других, насколько изделие помогает клиенту вносить свой вклад в сохранение природы и разумное потребление?</small>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                            <textarea class="form-control small" name="" placeholder="Введите текст"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Технологии производства</label>
+                            <div class="form-hint">
+                                <small class="form-hint__text">Если применялись какие-то новые технологии, новые материалы, насколько примененные технологии производства позволяют повышать энергоэффективность, насколько разумно используются ресурсы?</small>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                            <textarea class="form-control small" name="" placeholder="Введите текст"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Использованные материалы</label>
+                            <div class="form-hint">
+                                <small class="form-hint__text">Укажите материалы и поясните, с чем связан их выбор</small>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                            <textarea class="form-control small" name="" placeholder="Введите текст"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ссылка на видеоролик с YouTube или VK Клипы</label>
+                            <div class="form-hint">
+                                <small class="form-hint__text">Видео с предметом мебели отснятом со всех ракурсов.  Длительность: до 1 минуты</small>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                            <input class="form-control" type="text" placeholder="Вставьте ссылку">
+                        </div>
+                        <div class="form-group form-file">
+                            <label class="form-label">Фото изделия</label>
+                            <div class="form-hint">
+                                <small class="form-hint__text">Перед добавление фото ознакомьтесь с инструкцией</small>
+                                <div class="form-hint__bubble">
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat optio beatae magnam sed autem, tempora quisquam quas laboriosam eveniet, voluptatum, veritatis nobis at odio id architecto ipsa ullam, suscipit assumenda.</p>
+                                </div>
+                            </div>
+                            <label class="form-file__btn"><input id="os-form-file" class="hidden" type="file"><p>Прикрепить файлы</p><i></i></label>
+                        </div>
+                        <div class="form-checkbox">
+                            <label><input class="hidden" type="checkbox"><i></i><p>Регистрируясь, я подтверждаю, что указанные изделия созданы мной, а предоставленные фотографии являются фотографиями моих изделий.</p></label>
+                        </div>
+                        <div class="btns">
+                            <a class="btn btn-purple" href="">Отправить</a>
+                            <a class="btn btn-purple-tr" href="">Сохранить черновик</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="footer__left">
+                    <a class="footer__logo" href=""><img src="img/svg/logo-color.svg" alt=""></a>
+                    <ul class="footer__social">
+                        <li><a href=""><img src="img/svg/soc-tg.svg" alt=""></a></li>
+                        <li><a href=""><img src="img/svg/soc-vk.svg" alt=""></a></li>
+                        <li><a href=""><img src="img/svg/soc-yt.svg" alt=""></a></li>
+                    </ul>
+                    <ul class="footer__menu">
+                        <li><a href="">Политика обработки персональных данных</a></li>
+                        <li><a href="">Правила информирования</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="footer__right">
+                    <h4>Контакты</h4>
+                    <a href="">award@avitomebelgoda.ru</a>
+                    <p>125196, г. Москва, ул. Лесная, д.7, эт. 15</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="js/app/bootstrap.bundle.min.js"></script>
+<script src="js/app/jquery.scrollbar.min.js"></script>
+<script src="js/app/mobile-detect.min.js"></script>
+<script src="js/app/select2.full.min.js"></script>
+<script src="js/app/swiper.js"></script>
+<script src="js/main.js?v=1"></script>
+
+</body>
+</html>
