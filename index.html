@@ -74,8 +74,14 @@
         </div>
     </section>
     <section class="steps" id="steps">
-        <div class="steps-cirle cirle--green"><img src="img/step-circle-green.png" alt=""></div>
-        <div class="steps-cirle cirle--purple"><img src="img/step-circle-purple.png" alt=""></div>
+        <div class="steps-cirle cirle--green">
+            <img class="desk" src="img/step-circle-green.png" alt="">
+            <img class="mob" src="img/step-circle-green-mob.png" alt="">
+        </div>
+        <div class="steps-cirle cirle--purple">
+            <img class="desk" src="img/step-circle-purple.png" alt="">
+            <img class="mob" src="img/step-circle-purple-mob.png" alt="">
+        </div>
         <div class="container">
             <div class="steps__title">
                 <p><span>этапы конкурса</span></p>
@@ -133,6 +139,19 @@
                     <div class="nominations__title">
                         <h2>В каждой номинации  А1 — А4 поданые заявки оцениваются в рамках своего ценового сегмента</h2>
                         <p><span>категории</span></p>
+                    </div>
+                    <div class="nav-tabs__selector mob">
+                        <a class="nav-tabs__selector--btn" href="">A.1 Мебель для жизни</a>
+                        <ul class="nav-tabs__selector--list">
+                            <li data-tab="tab1-tab" class="active">A.1 Мебель для жизни</li>
+                            <li data-tab="tab2-tab">A.2 Мебель для себя</li>
+                            <li data-tab="tab3-tab">A.3 Мебель для него</li>
+                            <li data-tab="tab4-tab">A.4 Мебель для нее</li>
+                            <li data-tab="tab5-tab">A.5 Мебель для детей</li>
+                            <li data-tab="tab6-tab">A.6 Мебель для жизни</li>
+                            <li data-tab="tab7-tab">Технологичность и инновации</li>
+                            <li data-tab="tab8-tab">Народное голосование</li>
+                        </ul>
                     </div>
                     <ul class="nav nav-tabs" id="nominationsTabs" role="tablist">
                         <li class="nav-item" role="presentation">
@@ -306,6 +325,11 @@
             <div class="col-lg-8">
                 <div class="footer__left">
                     <a class="footer__logo" href=""><img src="img/svg/logo-color.svg" alt=""></a>
+                    <div class="footer__right mob">
+                        <h4>Контакты</h4>
+                        <a href="">award@avitomebelgoda.ru</a>
+                        <p>125196, г. Москва, ул. Лесная, д.7, эт. 15</p>
+                    </div>
                     <ul class="footer__social">
                         <li><a href=""><img src="img/svg/soc-tg.svg" alt=""></a></li>
                         <li><a href=""><img src="img/svg/soc-vk.svg" alt=""></a></li>
@@ -317,7 +341,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-lg-4">
+            <div class="col-lg-4 desk">
                 <div class="footer__right">
                     <h4>Контакты</h4>
                     <a href="">award@avitomebelgoda.ru</a>
@@ -328,7 +352,36 @@
     </div>
 </footer>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<div class="modal fade" id="modal-popup-form-02" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Регистрация</h3>
+                <p class="modal__title-2">для участия в Народном голосовании</p>
+                <p class="modal__text">На указанную почту придет письмо с данными для авторизации на сайте</p>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Почта*</label>
+                        <input class="form-control" type="text" placeholder="email@mail.ru">
+                    </div>
+                    <div class="form-checkbox">
+                        <label><input class="hidden" type="checkbox"><i></i><p>Я даю Cогласие на обработку персональных данных</p></label>
+                    </div>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Отправить</a>
+                    </div>
+                    <div class="form-foot">
+                        <p>Уже зарегистрированы? <a href="">Войти тут</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.3/dist/lenis.min.js"></script>
 <script src="js/app/bootstrap.bundle.min.js"></script>
 <script src="js/app/jquery.scrollbar.min.js"></script>
 <script src="js/app/mobile-detect.min.js"></script>

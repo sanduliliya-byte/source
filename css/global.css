@@ -95,9 +95,11 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    padding: 0.875rem 2.1875rem;
+    padding: 1.125rem 1.875rem;
     width: auto;
     height: auto;
+    font-size: 1.25rem;
+    line-height: 1;
     border: 0.125rem solid rgba(0, 0, 0, 0);
     border-radius: 10rem;
     outline: 0;
@@ -112,7 +114,7 @@
 
   .btn-white {
     color: #000; background: #fff;
-    &:hover, &:focus, &:not(:disabled):not(.disabled):active { color: #fff; background: #000; }
+    &:hover, &:focus, &:not(:disabled):not(.disabled):active { color: #fff; background: #AA72FF; }
   }
 
   .btn-purple-tr {
@@ -166,24 +168,43 @@
 }
 
 @media (max-width: 991px) {
-    html { height: 100%; font-size: 5vw; }
+  html { height: 100%; font-size: 5vw; }
 
-    body { position: relative; background-size: contain; overflow-y: auto; }
+  body { position: relative; background-size: contain; overflow-y: auto; }
 
-    body::-webkit-scrollbar { width: 0; }
+  body::-webkit-scrollbar { width: 0; }
 
-    main { position: relative; padding-top: 3.75rem; height: auto; }
+  main { position: relative; height: auto; }
 
-    section { margin-bottom: 3rem; }
+  section { margin-bottom: 52px; }
 
-    .container { max-width: 16.25rem; }
+  h2 { font-size: 32px; }
+  h3 { font-size: 28px; }
+  h4 { font-size: 24px; }
 
-    .link { font-size: 0.8125rem; }
+  p { font-size: 16px; }
+  li { font-size: 16px; }
 
-    .desk { display: none !important; }
-    .mob { display: block !important; }
+  small { font-size: 16px; line-height: 1.5; }
 
-    .form-btns { flex-wrap: wrap; }
-    .form-btns *,
-    .btns-vertical * { margin-bottom: 1.25rem; }
+  .container { padding: 0 16px; max-width: 100%; }
+
+  .row { margin-right: -16px; margin-left: -16px; }
+
+  .row > * { padding: 0 16px; }
+
+  .link { font-size: 0.8125rem; }
+
+  .desk { display: none !important; }
+  .mob { display: block !important; }
+
+  .form-btns { flex-wrap: wrap; }
+  .form-btns *,
+  .btns-vertical * { margin-bottom: 1.25rem; }
+
+  .btn {
+    padding: 19px 31px;
+    font-size: 14px;
+    border-width: 1px;
+  }
 }
