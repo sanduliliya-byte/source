@@ -1215,7 +1215,7 @@
     text-align: center;
   }
 
-  .modal .form { width: 100%; }
+  .modal .form { max-width: 100%; }
 
   .modal .form-wrap .form-group { width: 19.1875rem; }
 

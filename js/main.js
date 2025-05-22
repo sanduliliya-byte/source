@@ -4,6 +4,10 @@ $(document).ready(function(){
     autoRaf: true,
   });
 
+  const scrollable = document.querySelector('.modal');
+  scrollable.addEventListener('wheel', e => e.stopPropagation());
+  scrollable.addEventListener('touchmove', e => e.stopPropagation());
+
   if ($('.jury').length) {
     const jurySlider = new Swiper('.jury__slider', {
       loop: false,
