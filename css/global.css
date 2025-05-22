@@ -198,10 +198,6 @@
   .desk { display: none !important; }
   .mob { display: block !important; }
 
-  .form-btns { flex-wrap: wrap; }
-  .form-btns *,
-  .btns-vertical * { margin-bottom: 1.25rem; }
-
   .btn {
     padding: 19px 31px;
     font-size: 14px;

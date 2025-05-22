@@ -42,7 +42,7 @@ $(document).ready(function(){
     });
   }
 
-  if ($('form').length) {
+  if ($('.form').length) {
     $('.form-group').each(function() {
       var $group = $(this);
       var $input = $group.find('input');
