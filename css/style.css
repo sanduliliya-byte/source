@@ -6,6 +6,8 @@
     color: var(--c-grey-2);
     &:hover { color: #000; text-decoration: none; & a { text-decoration: none; } }
   }
+
+  .ui-menu { z-index: 9999; }
 /* COMMON END */
 
 /* HEADER START */
@@ -120,7 +122,7 @@
 
 /* FOOTER START */
   footer {
-    margin-top: 5rem;
+    margin-top: 10rem;
     padding: 5rem 0 6.0625rem;
     background: #FAFAFA;
     & .footer__left {
@@ -177,7 +179,7 @@
 /* KV START */
   .kv {
     position: relative;
-    margin-bottom: 8.25rem;
+    margin-bottom: 15.375rem;
     width: 100%;
     height: 100vh;
     background: linear-gradient(90deg, #F29779, #FF4053);
@@ -203,9 +205,9 @@
     }
     & .kv__title {
       position: absolute;
-      top: 10rem;
+      top: 12.5rem;
       left: 50%;
-      width: 63rem;
+      width: 61rem;
       transform: translate(-50%, 0);
       z-index: 2;
     }
@@ -257,7 +259,7 @@
 
 /* PREMII-TEXT START */
   .premii-text {
-    margin-bottom: 8.25rem;
+    margin-bottom: 15rem;
     text-align: center;
     & h2 { margin-bottom: 2.5rem; }
   }
@@ -266,7 +268,7 @@
 /* STEPS START */
   .steps {
     position: relative;
-    margin-bottom: 10.375rem;
+    margin-bottom: 18rem;
     & .steps-cirle {
       position: absolute;
       left: 0;
@@ -316,7 +318,7 @@
 
 /* NOMINATIONS START */
   .nominations {
-    margin-bottom: 8.75rem;
+    margin-bottom: 18rem;
     & .nominations__title {
       margin-bottom: 3.375rem;
       text-align: center;
@@ -461,7 +463,7 @@
 /* JURY START */
   .jury {
     position: relative;
-    margin-bottom: 5.25rem;
+    margin-bottom: 18rem;
     overflow: hidden;
     & .jury__head {
       position: relative;
@@ -1195,6 +1197,34 @@
 
   .modal form .btns .btn { margin: 0; }
 /* MODAL END */
+
+/* 404 START */
+  .page-404 {
+    padding: 4.25rem 0 7rem;
+    & .page-404__block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 auto;
+      width: 35rem;
+      text-align: center;
+      & p { margin-bottom: 3rem; }
+      & h1 { margin-bottom: 2rem; }
+    }
+  }
+/* 404 END */
+
+/* INSTRUCTION START */
+  .instruction {
+    padding: 80px 0 0;
+    & h3 { margin-bottom: 40px; font-weight: 500; }
+    & p { margin-bottom: 80px; }
+    & h4 { margin-bottom: 16px; }
+    & small { display: block; line-height: 1.3; }
+    & img { display: block; margin: 32px 0 60px; width: 100%; }
+    & :last-child { margin-bottom: 0; }
+  }
+/* INSTRUCTION END */
 
 /* 000 START */
 /* 000 END */
