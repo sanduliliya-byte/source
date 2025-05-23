@@ -69,47 +69,6 @@ $(document).ready(function(){
       });
     });
 
-    $('.js-example--categoy').select2({
-        minimumResultsForSearch: Infinity,
-        dropdownParent: $('.form-selector--categoy')
-    }).on('change', function () {
-        const $this = $(this);
-        const placeholder = $this.find('option[selected][disabled]');
-
-        // Удаляем заглушку из <select>
-        if (placeholder.length) {
-            placeholder.remove();
-            $this.trigger('change.select2'); // Обновим select2 после удаления
-        }
-
-        // Добавляем/удаляем класс для изменения цвета текста
-        if ($this.val()) {
-            $this.next('.select2-container').addClass('has-value');
-        } else {
-            $this.next('.select2-container').removeClass('has-value');
-        }
-    });
-    $('.js-example--nomination').select2({
-        minimumResultsForSearch: Infinity,
-        dropdownParent: $('.form-selector--nomination')
-    }).on('change', function () {
-        const $this = $(this);
-        const placeholder = $this.find('option[selected][disabled]');
-
-        // Удаляем заглушку из <select>
-        if (placeholder.length) {
-            placeholder.remove();
-            $this.trigger('change.select2'); // Обновим select2 после удаления
-        }
-
-        // Добавляем/удаляем класс для изменения цвета текста
-        if ($this.val()) {
-            $this.next('.select2-container').addClass('has-value');
-        } else {
-            $this.next('.select2-container').removeClass('has-value');
-        }
-    });
-
     const $textarea = $('.form-control.small');
 
     $textarea.each(function () {
