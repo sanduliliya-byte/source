@@ -294,6 +294,75 @@
         $this.next('.select2-container').removeClass('has-value');
       }
     });
+
+    if ($('.form-file').length) {
+      const allowedExtensions = ['jpeg', 'jpg', 'png'];
+      const maxFileSize = 2 * 1024 * 1024; // 2MB
+      const fileInput = $('#os-form-file');
+
+      // Создаем контейнер для списка файлов
+      $('.form-file').append('<div class="form-file__list"></div>');
+
+      fileInput.attr('accept', allowedExtensions.map(ext => `.${ext}`).join(','));
+
+      fileInput.on('change', function(event) {
+        const files = event.target.files;
+        if (!files || files.length === 0) return;
+
+        const $fileList = $('.form-file__list');
+
+        Array.from(files).forEach(file => {
+          const fileExt = file.name.split('.').pop().toLowerCase();
+          let isValid = true;
+          let errorMessage = '';
+
+          // Проверка расширения
+          if (!allowedExtensions.includes(fileExt)) {
+            isValid = false;
+            errorMessage = `Ошибка: неподходящее расширение файла, принимаются только ${allowedExtensions.join(', ')}`;
+          }
+
+          // Проверка размера
+          if (file.size > maxFileSize) {
+            isValid = false;
+            errorMessage = 'Ошибка: слишком большой вес файла, принимаются файлы весом до 2Мб';
+          }
+
+          // Создаем блок для файла
+          const $fileBlock = $(`
+                <div class="form-file__block ${isValid}">
+                    <div class="img">
+                        <img src="" alt="${file.name}">
+                        <i></i>
+                    </div>
+                    <div class="text">
+                        ${!isValid ? `<p>${errorMessage}</p>` : ''}
+                        <a href="#" class="remove-file">Удалить файл <i></i></a>
+                    </div>
+                </div>
+            `);
+
+          $fileList.append($fileBlock);
+
+          // Загружаем превью для всех изображений (даже невалидных)
+          if (file.type.startsWith('image')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              $fileBlock.find('img').attr('src', e.target.result);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+        fileInput.val('');
+      });
+
+      // Удаление файлов
+      $(document).on('click', '.remove-file', function(e) {
+        e.preventDefault();
+        $(this).closest('.form-file__block').remove();
+      });
+    }
   });
 </script>
 

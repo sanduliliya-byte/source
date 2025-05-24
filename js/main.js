@@ -88,7 +88,7 @@ $(document).ready(function(){
     });
   }
 
-  if ($('.form-file').length) {
+  /*if ($('.form-file').length) {
     const allowedExtensions = ['jpeg', 'jpg', 'png'];
     const maxFileSize = 2 * 1024 * 1024; // 2MB
     const fileInput = $('#os-form-file');
@@ -155,7 +155,7 @@ $(document).ready(function(){
         e.preventDefault();
         $(this).closest('.form-file__block').remove();
     });
-  }
+  }*/
 
   var md = new MobileDetect(window.navigator.userAgent);
 
