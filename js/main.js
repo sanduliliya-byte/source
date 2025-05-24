@@ -157,6 +157,24 @@ $(document).ready(function(){
     });
   }*/
 
+  // Поле пароля клик на глаз START
+    $(function () {
+      $('.form-eye').on('click', function () {
+        const $group = $(this).closest('.form-group');
+        const $input = $group.find('.form-control');
+        const isVisible = $input.attr('type') === 'text';
+
+        if (isVisible) {
+          $input.attr('type', 'password');
+          $group.removeClass('form-view');
+        } else {
+          $input.attr('type', 'text');
+          $group.addClass('form-view');
+        }
+      });
+    });
+  // Поле пароля клик на глаз END
+
   var md = new MobileDetect(window.navigator.userAgent);
 
   if (!md.mobile() && $(window).width() > 992) {

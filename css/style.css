@@ -1096,6 +1096,37 @@ textarea.form-control.small {
 .form-checkbox input:checked + i::before {
   opacity: 1;
 }
+.form-error-text {
+  display: none;
+  margin: 0.5rem 0 0;
+  color: var(--c-red);
+  font-size: 0.875rem;
+}
+.form-error .form-error-text { display: block; }
+.form-eye {
+  display: block;
+  position: absolute;
+  top: 2.5rem;
+  right: 1rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  cursor: pointer;
+}
+.form-eye::before,
+.form-eye::after {
+  content:'';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: 50%;
+  background-size: contain;
+}
+.form-eye::before { background-image: url('../img/svg/eye-open.svg'); opacity: 1; }
+.form-eye::after { background-image: url('../img/svg/eye-close.svg'); opacity: 0; }
+.form-view .form-eye::before { opacity: 0; }
+.form-view .form-eye::after { opacity: 1; }
 .form-file {
   position: relative;
   margin-bottom: 3.75rem;
@@ -1261,6 +1292,7 @@ textarea.form-control.small {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  margin-top: 1.25rem;
 }
 .form-foot p,
 .form-foot a {

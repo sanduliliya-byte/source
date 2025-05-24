@@ -203,13 +203,14 @@
   .kv {
     margin-bottom: 3.25rem;
     height: 100vh;
+    height: 100svh;
   }
   .kv .kv__circles {
     top: 0;
-    height: 25rem;
+    height: 27rem;
   }
   .kv .kv__animation--back {
-    top: 55%;
+    top: 52%;
     width: 25rem;
   }
   .kv .kv__title {
@@ -217,7 +218,7 @@
     width: 18.75rem;
   }
   .kv .kv__animation--front {
-    top: 55%;
+    top: 52%;
     width: 25rem;
   }
   .kv .kv__gradients {
@@ -229,6 +230,7 @@
     height: 3.0625rem;
     font-size: .8125rem;
   }
+  .body-ios .kv .btn { bottom: 6.75rem; }
   .premii-text {
     margin-bottom: 3.75rem;
   }
@@ -422,27 +424,27 @@
   .jury .jury__head .jury__controls .swipe-arrow {
     display: block;
     position: relative;
-    margin: 0 .875rem;
-    width: 2.875rem;
-    height: 2.875rem;
+    margin: 0 0.5rem;
+    width: 2rem;
+    height: 2rem;
   }
   .jury .jury__slider {
     padding: 0 .25rem;
   }
   .jury .jury__slider .swiper-slide {
     margin-right: 1.25rem;
-    width: 17.5rem;
+    width: 16.5rem;
   }
   .jury .jury__slider .swiper-slide img {
     margin-bottom: 1.25rem;
-    width: 17.5rem;
-    height: 17.5rem;
+    width: 100%;
+    height: 16.5rem;
   }
   .jury .jury__slider .swiper-slide h4 {
-    margin-bottom: 1.6875rem;
+    margin-bottom: 1.5625rem;
   }
   .jury .jury__slider .swiper-slide p {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
   .faq .faq__title {
     margin-bottom: 2.5rem;
@@ -696,6 +698,8 @@
     font-size: 1rem;
     transform: translate(0,0);
   }
+  .form-eye { top: 2.625rem; }
+  .form-error-text { font-size: 0.75rem; }
   .form-hint {
     margin: -0.25rem 0 1rem;
   }
@@ -840,6 +844,7 @@
   .form-ico {
     display: none !important;
   }
+  .modal { background: #fff; }
   .modal::before,
   .modal::after {
     display: none;
@@ -847,10 +852,11 @@
   .modal-dialog {
     margin: 0 auto;
     width: 100%;
-    min-height: 100vh;
+    min-height: 100%;
   }
   .modal-content {
     border-radius: 0;
+    box-shadow: none;
   }
   .modal-close {
     top: 1.25rem;
