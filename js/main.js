@@ -181,6 +181,17 @@ $(document).ready(function(){
 
   } else {
 
+    // Закрытие бургера при открытии попапа START
+      const $burgerMenu = $('#navbarMenu');
+      const $navbarToggler = $('.navbar-toggler');
+
+      $burgerMenu.on('click', '[data-bs-toggle="modal"]', function () {
+        if ($burgerMenu.hasClass('show')) {
+          $navbarToggler.trigger('click');
+        }
+      });
+    // Закрытие бургера при открытии попапа END
+
     if ($('.nominations').length) {
       $(function () {
         const $selector = $('.nav-tabs__selector');
