@@ -162,34 +162,37 @@ $(document).ready(function(){
   if (!md.mobile() && $(window).width() > 992) {
 
   } else {
+
     if ($('.nominations').length) {
       $(function () {
         const $selector = $('.nav-tabs__selector');
         const $btn = $selector.find('.nav-tabs__selector--btn');
         const $list = $selector.find('.nav-tabs__selector--list');
 
-        // Открыть/закрыть список
+        // Открыть/закрыть список плавно
         $btn.on('click', function (e) {
           e.preventDefault();
-          $selector.toggleClass('open');
+          if ($list.is(':visible')) {
+            $list.stop(true, true).slideUp(200);
+            $selector.removeClass('open');
+          } else {
+            $list.stop(true, true).slideDown(200);
+            $selector.addClass('open');
+          }
         });
 
         // Клик по пункту списка
         $list.on('click', 'li', function () {
           const $clickedItem = $(this);
-          const tabId = $clickedItem.data('tab'); // например: "tab3-tab"
+          const tabId = $clickedItem.data('tab');
           const $tabBtn = $('#' + tabId);
 
           if ($tabBtn.length) {
-            $tabBtn.trigger('click'); // Активируем таб Bootstrap
-
-            // Обновляем текст кнопки
+            $tabBtn.trigger('click'); // активируем таб
             $btn.text($clickedItem.text());
-
-            // Обновляем активный класс в списке
             $list.find('li').removeClass('active');
             $clickedItem.addClass('active');
-
+            $list.stop(true, true).slideUp(200);
             $selector.removeClass('open');
           }
         });
@@ -197,12 +200,15 @@ $(document).ready(function(){
         // Закрытие при клике вне
         $(document).on('click', function (e) {
           if (!$(e.target).closest('.nav-tabs__selector').length) {
-            $selector.removeClass('open');
+            if ($list.is(':visible')) {
+              $list.stop(true, true).slideUp(200);
+              $selector.removeClass('open');
+            }
           }
         });
 
-        // Инициализация: установить текст и активный элемент из текущей активной вкладки
-        const activeTabId = $('.nav-tabs .nav-link.active').attr('id'); // "tab1-tab"
+        // Инициализация текста и активного пункта
+        const activeTabId = $('.nav-tabs .nav-link.active').attr('id');
         const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
         if ($activeLi.length) {
           $btn.text($activeLi.text());
@@ -211,6 +217,11 @@ $(document).ready(function(){
         }
       });
     }
+
+  }
+
+  if (/iPhone/.test(navigator.userAgent) && !window.MSStream) {
+    $('body').addClass('body-ios');
   }
 
   $('.scrollbar-inner').scrollbar({
