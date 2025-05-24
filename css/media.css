@@ -206,7 +206,7 @@
     height: 100svh;
   }
   .kv .kv__circles {
-    top: 0;
+    top: 10vh;
     height: 27rem;
   }
   .kv .kv__animation--back {
