@@ -254,6 +254,11 @@ picture img {
 .ico-arrow-r-w::after {
   background-image: url('../img/svg/arrow-right-g.svg');
 }
+@media (max-width: 1200px) {
+  html {
+    font-size: 1.25vw;
+  }
+}
 @media (max-width: 991px) {
   html {
     height: 100%;
@@ -315,7 +320,7 @@ picture img {
   }
   .btn {
     padding: 1.1875rem 1.9375rem;
-    font-size: 0.875rem;
+    font-size: 1.25rem;
     border-width: 0.0625rem;
   }
 }

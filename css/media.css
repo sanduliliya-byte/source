@@ -204,21 +204,22 @@
     margin-bottom: 3.25rem;
     height: 100vh;
     height: 100svh;
+    min-height: 27rem;
   }
   .kv .kv__circles {
-    top: 10vh;
-    height: 27rem;
+    top: 0;
+    min-height: 27rem;
   }
   .kv .kv__animation--back {
-    top: 52%;
+    top: 45vh;
     width: 25rem;
   }
   .kv .kv__title {
-    top: 10rem;
+    top: 35vh;
     width: 18.75rem;
   }
   .kv .kv__animation--front {
-    top: 52%;
+    top: 45vh;
     width: 25rem;
   }
   .kv .kv__gradients {
@@ -230,7 +231,7 @@
     height: 3.0625rem;
     font-size: .8125rem;
   }
-  .body-ios .kv .btn { bottom: 6.75rem; }
+  /*.body-ios .kv .btn { bottom: 6.75rem; }*/
   .premii-text {
     margin-bottom: 3.75rem;
   }
@@ -490,7 +491,7 @@
     margin-bottom: 2.5rem;
     text-align: center;
   }
-  .applications [class*="__title"] h1 {
+  .applications [class*="__title"] h2 {
     margin-bottom: 1.5rem;
   }
   .applications .btns {
@@ -500,6 +501,10 @@
   }
   .applications .btns .btn {
     margin: 0 auto 1rem;
+    padding-right: 0;
+    padding-left: 0;
+    width: 100%;
+    font-size: 0.9375rem;
   }
   .applications .btns .btn:last-child {
     margin-bottom: 0;
@@ -551,7 +556,7 @@
     padding: 0;
     width: 100%;
     height: 3.25rem;
-    font-size: .875rem;
+    font-size: 1.25rem;
   }
   .form .btns .btn:last-child {
     margin-bottom: 0;
