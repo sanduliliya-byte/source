@@ -482,7 +482,7 @@
   }
   .faq .faq__block .faq__collapse p {
     margin-bottom: 1rem;
-    font-size: 1rem;
+    font-size: 0.875rem;
   }
   .faq .faq__block .faq__collapse :last-child {
     margin-bottom: 0;
@@ -660,10 +660,10 @@
     display: flex;
     align-items: center;
     position: relative;
-    padding: .9375rem 2.375rem .9375rem 1.5625rem;
+    padding: .9375rem 2.375rem .9375rem 1.25rem;
     height: auto;
     color: var(--c-grey);
-    font-size: 1.25rem;
+    font-size: 0.875rem;
     line-height: 1;
     transition: 0.15s;
     transition-delay: 0.05s;
@@ -676,7 +676,7 @@
     position: absolute;
     bottom: 0;
     left: 1.5625rem;
-    width: calc(96.0625%);
+    width: calc(100% - (1.5625rem * 2));
     height: .0625rem;
     background: #DBDBDB;
   }

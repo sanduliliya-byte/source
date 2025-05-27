@@ -247,8 +247,6 @@ $(document).ready(function(){
       });
     }
 
-    $('.profile-btn').removeClass('dropdown-toggle');
-
   }
 
   if (/iPhone/.test(navigator.userAgent) && !window.MSStream) {
