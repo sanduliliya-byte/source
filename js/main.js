@@ -34,15 +34,26 @@ $(document).ready(function(){
   if ($('.faq').length) {
     $('.faq__collapse').hide();
     $('.faq__btn').on('click', function(e) {
-        e.preventDefault();
-        const $this = $(this);
-        const $collapse = $this.next('.faq__collapse');
+      e.preventDefault();
 
-        // Переключаем класс active сразу
-        $this.parent().toggleClass('active', !$collapse.is(':visible'));
+      const $this = $(this);
+      const $block = $this.closest('.faq__block');
+      const $collapse = $this.next('.faq__collapse');
 
-        // Переключаем состояние текущего блока
-        $collapse.slideToggle(400);
+      // Если уже открыт — просто закрываем
+      if ($collapse.is(':visible')) {
+          $collapse.slideUp(400);
+          $block.removeClass('active');
+          return;
+      }
+
+      // Закрываем все остальные
+      $('.faq__collapse').slideUp(400);
+      $('.faq__block').removeClass('active');
+
+      // Открываем текущий
+      $collapse.slideDown(400);
+      $block.addClass('active');
     });
   }
 
@@ -178,6 +189,27 @@ $(document).ready(function(){
   var md = new MobileDetect(window.navigator.userAgent);
 
   if (!md.mobile() && $(window).width() > 992) {
+
+    // Анимации header START
+      let lastScroll = 0;
+      $(window).scroll(function() {
+        const currentScroll = $(this).scrollTop();
+        const header = $('header');
+
+        // Скролл вниз (больше 100px для исключения ложных срабатываний)
+        if (currentScroll > lastScroll && currentScroll > 100) {
+          header.addClass('hide');
+          header.removeClass('show');
+        }
+        // Скролл вверх или в самом верху
+        else if (currentScroll < lastScroll || currentScroll <= 100) {
+          header.addClass('show');
+          header.removeClass('hide');
+        }
+
+        lastScroll = currentScroll;
+      });
+    // Анимации header END
 
   } else {
 
