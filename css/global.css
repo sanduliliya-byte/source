@@ -170,12 +170,14 @@ picture img {
 .btn-white {
   color: #000;
   background: #fff;
+  border-color: #fff;
 }
 .btn-white:hover,
 .btn-white:focus,
 .btn-white:not(:disabled):not(.disabled):active {
   color: #fff;
   background: #AA72FF;
+  border-color: #AA72FF;
 }
 .btn-purple-tr {
   color: var(--c-purple);
@@ -192,12 +194,14 @@ picture img {
 .btn-purple {
   color: #fff;
   background: var(--c-purple);
+  border-color: var(--c-purple);
 }
 .btn-purple:hover,
 .btn-purple:focus,
 .btn-purple:not(:disabled):not(.disabled):active {
   color: #fff;
   background: #AA72FF;
+  border-color: #AA72FF;
 }
 .btns {
   display: flex;
@@ -322,5 +326,27 @@ picture img {
     padding: 1.1875rem 1.9375rem;
     font-size: 1.25rem;
     border-width: 0.0625rem;
+  }
+
+  .btn-white:hover,
+  .btn-white:focus,
+  .btn-white:not(:disabled):not(.disabled):active {
+    color: #000;
+    background: #fff;
+    border-color: #fff;
+  }
+  .btn-purple-tr:hover,
+  .btn-purple-tr:focus,
+  .btn-purple-tr:not(:disabled):not(.disabled):active {
+    color: var(--c-purple);
+    background: #fff;
+    border-color: #fff;
+  }
+  .btn-purple:hover,
+  .btn-purple:focus,
+  .btn-purple:not(:disabled):not(.disabled):active {
+    color: #fff;
+    background: var(--c-purple);
+    border-color: var(--c-purple);
   }
 }

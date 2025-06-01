@@ -740,10 +740,13 @@ footer .footer__right p {
   margin-bottom: -1.25rem;
 }
 .applications [class*='__list'] [class*='__block'] {
+  display: block;
   margin-right: 3.1875rem;
   margin-bottom: 1.25rem;
   width: 17.875rem;
 }
+.applications [class*='__list'] [class*='__block']:hover { text-decoration: none; }
+.applications [class*='__list'] [class*='__block']:hover * { text-decoration: none; }
 .applications [class*='__list'] [class*='__block']:nth-child(3n + 3) {
   margin-right: 0;
 }
@@ -952,7 +955,7 @@ textarea.form-control.small {
   position: relative;
   padding: .9375rem 2.375rem .9375rem 1.5625rem;
   height: auto;
-  color: var(--c-grey);
+  color: #000;
   font-size: 1.25rem;
   line-height: 1;
   transition: 0.15s;
@@ -975,8 +978,8 @@ textarea.form-control.small {
   background: var(--c-purple);
 }
 .form-selector .select2-dropdown .select2-results__option--selected {
-  color: #000 !important;
-  background: var(--c-green) !important;
+  color: #fff !important;
+  background: var(--c-purple) !important;
 }
 .form-selector .select2-container--open .select2-selection__arrow {
   transform: translate(0,-50%) rotate(180deg);
