@@ -267,6 +267,17 @@ $(document).ready(function(){
 
   } else {
 
+    const $body = $('body');
+    const $navbarMenu = $('#navbarMenu');
+
+    $navbarMenu.on('shown.bs.collapse', function () {
+      $body.addClass('body-burger-opened');
+    });
+
+    $navbarMenu.on('hidden.bs.collapse', function () {
+      $body.removeClass('body-burger-opened');
+    });
+
     // Закрытие бургера при открытии попапа START
       const $burgerMenu = $('#navbarMenu');
       const $navbarToggler = $('.navbar-toggler');

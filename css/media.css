@@ -30,6 +30,7 @@
     left: 50%;
     width: 100%;
     height: .25rem;
+    background: #000;
     border-radius: 10rem;
     transition: 0.3s;
   }
@@ -122,6 +123,7 @@
     font-size: 1.25rem;
     line-height: 1.3;
   }
+  .body-burger-opened header { transform: translateY(0%) !important; }
   .header--white::before { display: none; }
   .header--white .container {
     padding: 0 2rem;
