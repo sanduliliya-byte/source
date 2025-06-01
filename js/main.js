@@ -1,8 +1,83 @@
 $(document).ready(function(){
 
+  // Анимации header START
+    // let lastScroll = 0;
+
+    // $(window).on('scroll', function () {
+    //   const currentScroll = $(this).scrollTop();
+    //   const header = $('header');
+
+    //   if (currentScroll > lastScroll) {
+    //     // Любой скролл вниз — прячем
+    //     header.addClass('hide').removeClass('show');
+    //   } else if (currentScroll === 0) {
+    //     // Только если вернулись в самый верх — показываем
+    //     header.removeClass('hide').addClass('show');
+    //   }
+
+    //   lastScroll = currentScroll;
+    // });
+  // Анимации header END
+
+  // header scroll START
+    // function checkDarkSectionVisibility() {
+    //   const $header = $('header');
+    //   const $darkSection = $('.section--dark');
+
+    //   if (!$darkSection.length || !$header.length) return;
+
+    //   const scrollTop = $(window).scrollTop();
+    //   const sectionTop = $darkSection.offset().top;
+
+    //   // Если верх секции выше текущего скролла — значит пользователь ниже неё
+    //   if (scrollTop > sectionTop + $darkSection.outerHeight()) {
+    //     $header.removeClass('header--white').addClass('header--black');
+    //     console.log('Вышли из .section--dark');
+    //   } else {
+    //     $header.removeClass('header--black').addClass('header--white');
+    //     console.log('Находимся в .section--dark');
+    //   }
+    // }
+
+    // $(function () {
+    //   checkDarkSectionVisibility();
+    //   $(window).on('scroll resize', checkDarkSectionVisibility);
+    // });
+  // header scroll END
+
   const lenis = new Lenis({
     autoRaf: true,
   });
+
+  let lastScroll = 0;
+
+  lenis.on('scroll', () => {
+    const scrollY = lenis.scroll;
+    const $header = $('header');
+
+    // small — если ушли с самого верха
+    if (scrollY > 50) {
+      $header.addClass('small header--black');
+    } else {
+      $header.removeClass('small header--black');
+    }
+
+    // hide — если скроллим вниз
+    if (scrollY > lastScroll) {
+      $header.addClass('hide');
+    } else if (scrollY < lastScroll) {
+      $header.removeClass('hide');
+    }
+
+    lastScroll = scrollY;
+  });
+
+  // Запуск анимационного цикла Lenis
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
 
   const scrollable = document.querySelector('.modal');
   scrollable.addEventListener('wheel', e => e.stopPropagation());
@@ -189,27 +264,6 @@ $(document).ready(function(){
   var md = new MobileDetect(window.navigator.userAgent);
 
   if (!md.mobile() && $(window).width() > 992) {
-
-    // Анимации header START
-      let lastScroll = 0;
-      $(window).scroll(function() {
-        const currentScroll = $(this).scrollTop();
-        const header = $('header');
-
-        // Скролл вниз (больше 100px для исключения ложных срабатываний)
-        if (currentScroll > lastScroll && currentScroll > 100) {
-          header.addClass('hide');
-          header.removeClass('show');
-        }
-        // Скролл вверх или в самом верху
-        else if (currentScroll < lastScroll || currentScroll <= 100) {
-          header.addClass('show');
-          header.removeClass('hide');
-        }
-
-        lastScroll = currentScroll;
-      });
-    // Анимации header END
 
   } else {
 
