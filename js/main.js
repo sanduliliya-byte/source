@@ -1,5 +1,27 @@
 $(document).ready(function(){
 
+  // KV Высота START
+    function checkKvHeight() {
+      const $kvCircles = $('.kv__circles');
+      const windowHeight = $(window).height();
+      const blockHeight = $kvCircles.outerHeight();
+
+      if (blockHeight > windowHeight) {
+        $kvCircles.addClass('kv--taller-than-vh');
+      } else {
+        $kvCircles.removeClass('kv--taller-than-vh');
+      }
+    }
+
+    $(document).ready(function () {
+      checkKvHeight();
+    });
+
+    $(window).on('resize', function () {
+      checkKvHeight();
+    });
+  // KV Высота END
+
   // Анимации header START
     // let lastScroll = 0;
 
