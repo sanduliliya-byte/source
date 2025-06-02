@@ -166,6 +166,7 @@
     padding-left: .625rem;
     padding-right: .625rem;
   }
+  footer .footer__left { margin: 0; }
   footer .footer__left .footer__logo {
     margin: 0 auto 3.75rem;
     width: 10rem;
@@ -524,7 +525,7 @@
     margin: 3.25rem 0 0;
   }
   .applications [class*='__list'] [class*='__block'] {
-    margin: 0 0 2.1875rem;
+    margin: 0 0 5rem;
     width: 100%;
   }
   .applications [class*='__list'] [class*='__block']:last-child {
