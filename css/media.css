@@ -219,15 +219,15 @@
     min-height: 27rem;
   }
   .kv .kv__animation--back {
-    top: 45vh;
+    top: 50%;
     width: 25rem;
   }
   .kv .kv__title {
-    top: 35vh;
+    top: 50%;
     width: 18.75rem;
   }
   .kv .kv__animation--front {
-    top: 45vh;
+    top: 50%;
     width: 25rem;
   }
   .kv .kv__gradients {
@@ -608,7 +608,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    padding: 0 1.25rem;
+    padding: 0 2.25rem 0 1.25rem;
     height: 3rem;
     color: #000;
     font-size: 0.875rem;
