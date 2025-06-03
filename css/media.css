@@ -535,7 +535,7 @@
     margin: 3.25rem 0 0;
   }
   .applications [class*='__list'] [class*='__block'] {
-    margin: 0 0 2rem;
+    margin: 0 0 4rem;
     width: 100%;
   }
   .applications [class*='__list'] [class*='__block']:last-child {
