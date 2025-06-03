@@ -289,6 +289,60 @@ $(document).ready(function(){
 
   } else {
 
+    // Удалить стандартное поведение Bootstrap dropdown
+    $('.profile-btn').removeClass('dropdown-toggle');
+    $('.profile-menu.dropdown-menu').remove();
+
+    // Бургер: открывает меню и закрывает меню профиля
+    $('.navbar-toggler').on('click', function () {
+        const isBurgerOpening = !$('.navbar-collapse').hasClass('show');
+
+        // Закрыть меню профиля, если оно открыто
+        if ($('.profile-menu__mobile').is(':visible')) {
+            $('.profile-menu__mobile').stop(true, true).slideUp(250);
+            $('.profile-btn').removeClass('active');
+        }
+
+        // Добавить класс к хедеру, если бургер открывается
+        if (isBurgerOpening) {
+            $('header').addClass('menu-opened');
+        } else {
+            // Удалить класс только если меню профиля тоже закрыто
+            setTimeout(function () {
+                if (!$('.profile-menu__mobile').is(':visible') && !$('.navbar-collapse').hasClass('show')) {
+                    $('header').removeClass('menu-opened');
+                }
+            }, 300); // ждём окончания анимации бутстрапа
+        }
+    });
+
+    // Профиль: открывает мобильное меню и закрывает бургер
+    $('.profile-btn').on('click', function (e) {
+        e.preventDefault();
+
+        const $profileMenu = $('.profile-menu__mobile');
+        const isOpening = !$profileMenu.is(':visible');
+
+        // Закрыть бургерное меню, если оно открыто
+        if ($('.navbar-collapse').hasClass('show')) {
+            $('.navbar-toggler').trigger('click'); // триггерим клик, чтобы Bootstrap закрыл
+        }
+
+        if (isOpening) {
+            $profileMenu.stop(true, true).slideDown(250);
+            $(this).addClass('active');
+            $('header').addClass('menu-opened');
+        } else {
+            $profileMenu.stop(true, true).slideUp(250);
+            $(this).removeClass('active');
+
+            // Удалить класс у header, если бургер тоже закрыт
+            if (!$('.navbar-collapse').hasClass('show')) {
+                $('header').removeClass('menu-opened');
+            }
+        }
+    });
+
     const $body = $('body');
     const $navbarMenu = $('#navbarMenu');
 

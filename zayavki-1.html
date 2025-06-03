@@ -30,16 +30,27 @@
                         <li class="nav-item"><a class="nav-link" href="#">Правила</a></li>
                         <li class="nav-item"><a class="nav-link" href="#faq">Вопрос-ответ</a></li>
                     </ul>
-                    <div class="profile">
-                        <a class="profile-btn dropdown-toggle" href="#" role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false"></a>
-                        <ul class="profile-menu dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                            <li><a class="dropdown-item" href="#">Профиль</a></li>
-                            <li><a class="dropdown-item" href="#">Мои заявки</a></li>
-                            <li><a class="dropdown-item" href="#">Подать заявку на участие</a></li>
-                            <li><a class="dropdown-item" href="#">Общий рейтинг</a></li>
-                            <li><a class="dropdown-item" href="#">Выйти</a></li>
-                        </ul>
-                    </div>
+                </div>
+            </div>
+            <div class="profile">
+                <a class="profile-btn dropdown-toggle" href="#" role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false"></a>
+                <ul class="profile-menu dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                    <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modal-popup-form-02">Профиль</a></li>
+                    <li><a class="dropdown-item" href="#">Мои заявки</a></li>
+                    <li><a class="dropdown-item" href="#">Подать заявку на участие</a></li>
+                    <li><a class="dropdown-item" href="#">Общий рейтинг</a></li>
+                    <li><a class="dropdown-item" href="#">Выйти</a></li>
+                </ul>
+            </div>
+            <div class="profile-menu__mobile">
+                <div class="inner">
+                    <a class="btn btn-purple" href="">Подать заявку</a>
+                    <ul>
+                        <li><a href="">Профиль</a></li>
+                        <li><a href="">Мои заявки</a></li>
+                        <li><a href="">Общий рейтинг</a></li>
+                    </ul>
+                    <a class="exit" href="">Выйти</a>
                 </div>
             </div>
             <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="switch navigation"><i></i><i></i><i></i></button>
@@ -67,8 +78,9 @@
                             <div class="text">
                                 <h4>Номинация: А1.1 Диваны</h4>
                                 <small>Изделие: Угловой диван-кровать 343 Ценовая категория: до 30 тыс. руб.</small>
-                                <h4>Статус: <span>на модерации</span></h4>
-                                <p><a href=""></a></p>
+                                <div class="text__status">
+                                    <h3>на модерации</h3>
+                                </div>
                             </div>
                         </div>
                         <div class="applications__block false">
@@ -76,8 +88,11 @@
                             <div class="text">
                                 <h4>Номинация: А1.1 Диваны</h4>
                                 <small>Изделие: Угловой диван-кровать 343 Ценовая категория: до 30 тыс. руб.</small>
-                                <h4>Статус: <span>отправлена на доработку</span></h4>
-                                <p><a href="">Редактировать и отправить на модерацию еще раз</a></p>
+                                <div class="text__status">
+                                    <h3>Требует доработки</h3>
+                                    <h5>Несоответствие правилам подачи заявок</h5>
+                                    <a href="">Редактировать</a>
+                                </div>
                             </div>
                         </div>
                         <div class="applications__block false">
@@ -85,8 +100,10 @@
                             <div class="text">
                                 <h4>Номинация: А1.1 Диваны</h4>
                                 <small>Изделие: Угловой диван-кровать 343 Ценовая категория: до 30 тыс. руб.</small>
-                                <h4>Статус: <span>отправлена на доработку</span></h4>
-                                <p>Несоответствие правилам подачи заявок</p>
+                                <div class="text__status">
+                                    <h3>Отклонена</h3>
+                                    <h5>Несоответствие правилам подачи заявок</h5>
+                                </div>
                             </div>
                         </div>
                         <div class="applications__block true">
@@ -94,8 +111,20 @@
                             <div class="text">
                                 <h4>Номинация: А1.1 Диваны</h4>
                                 <small>Изделие: Угловой диван-кровать 343 Ценовая категория: до 30 тыс. руб.</small>
-                                <h4>Статус: <span>принята</span></h4>
-                                <p><a href="">Добавлена в шорт-лист</a></p>
+                                <div class="text__status">
+                                    <h3>Принята</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="applications__block chernovik">
+                            <div class="img"><img src="img/temp/04.jpg" alt=""></div>
+                            <div class="text">
+                                <h4>Номинация: А1.1 Диваны</h4>
+                                <small>Изделие: Угловой диван-кровать 343 Ценовая категория: до 30 тыс. руб.</small>
+                                <div class="text__status">
+                                    <h3>Черновик</h3>
+                                    <a href="">Редактировать</a>
+                                </div>
                             </div>
                         </div>
                     </div>

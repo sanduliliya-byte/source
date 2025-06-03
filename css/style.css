@@ -131,6 +131,7 @@ header .profile-menu.dropdown-menu li a:hover {
   text-decoration: underline;
   background: rgba(0,0,0,0);
 }
+header .profile-menu__mobile { display: none; }
 header.hide { transform: translateY(-100%); }
 header.hide::before { transform: translateY(100%); pointer-events: auto; }
 header.small .navbar-expand-lg { height: 2.75rem; }
@@ -744,16 +745,20 @@ footer .footer__right p {
 .applications [class*='__list'] {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  align-content: flex-start;
+  align-items: stretch;
+  align-content: stretch;
   justify-content: flex-start;
   margin-bottom: -1.25rem;
 }
 .applications [class*='__list'] [class*='__block'] {
   display: block;
-  margin-right: 3.1875rem;
-  margin-bottom: 4rem;
-  width: 17.875rem;
+  margin-right: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem;
+  width: calc(33.33% - 0.75rem);
+  background: #fff;
+  box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.03);
+  border-radius: 0.5rem;
 }
 .applications [class*='__list'] [class*='__block']:hover { text-decoration: none; }
 .applications [class*='__list'] [class*='__block']:hover * { text-decoration: none; }
@@ -766,18 +771,6 @@ footer .footer__right p {
   width: 100%;
   height: 11.9375rem;
 }
-.applications [class*='__list'] [class*='__block'] .img::before {
-  content: '';
-  position: absolute;
-  top: 0.625rem;
-  right: 0.75rem;
-  width: 1.875rem;
-  height: 1.875rem;
-  background-repeat: no-repeat;
-  background-position: 50%;
-  background-size: contain;
-  border-radius: 50%;
-}
 .applications [class*='__list'] [class*='__block'] .img img {
   display: block;
   width: 100%;
@@ -787,7 +780,44 @@ footer .footer__right p {
 .applications [class*='__list'] [class*='__block'] .text {
   padding: 2.25rem 0 0;
   width: 100%;
-  text-align: center;
+}
+.applications [class*='__list'] [class*='__block'] .text__status {
+  position: relative;
+  padding: 0.625rem 0.625rem 0.625rem 2.75rem;
+  text-align: left;
+  background: #F5F5F5;
+  border-radius: 0.5rem;
+}
+.applications [class*='__list'] [class*='__block'] .text__status::before {
+  content: '';
+  flex-shrink: 0;
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-repeat: no-repeat;
+  background-position: 50%;
+  background-size: contain;
+  border-radius: 50%;
+}
+.applications [class*='__list'] [class*='__block'] .text__status h3 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.applications [class*='__list'] [class*='__block'] .text__status h5 {
+  margin: 0 0 0.5rem;
+  color: #838382;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.applications [class*='__list'] [class*='__block'] .text__status a {
+  color: #000;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-decoration: underline;
 }
 .applications [class*='__list'] [class*='__block'] .text h4:nth-of-type(1) {
   margin-bottom: .5rem;
@@ -802,24 +832,14 @@ footer .footer__right p {
 .applications [class*='__list'] [class*='__block'] .text a:hover {
   text-decoration: none;
 }
-.applications [class*='__list'] [class*='__block'].moderate h4 span {
-  color: #34AADF;
-}
-.applications [class*='__list'] [class*='__block'].false h4 span {
-  color: #FF0000;
-}
-.applications [class*='__list'] [class*='__block'].true h4 span {
-  color: #04E061;
-}
-.applications [class*='__list'] [class*='__block'].moderate .img::before {
-  background-image: url('../img/svg/form-moderation.svg');
-}
-.applications [class*='__list'] [class*='__block'].false .img::before {
-  background-image: url('../img/svg/form-false.svg');
-}
-.applications [class*='__list'] [class*='__block'].true .img::before {
-  background-image: url('../img/svg/form-true.svg');
-}
+.applications [class*='__list'] [class*='__block'].moderate h3 { color: #34AADF; }
+.applications [class*='__list'] [class*='__block'].false h3 { color: #FF0000; }
+.applications [class*='__list'] [class*='__block'].true h3 { color: #04E061; }
+.applications [class*='__list'] [class*='__block'].chernovik h3 { color: #838382; }
+.applications [class*='__list'] [class*='__block'].moderate .text__status::before { background-image: url('../img/svg/form-moderation.svg'); }
+.applications [class*='__list'] [class*='__block'].false .text__status::before { background-image: url('../img/svg/form-false.svg'); }
+.applications [class*='__list'] [class*='__block'].true .text__status::before { background-image: url('../img/svg/form-true.svg'); }
+.applications [class*='__list'] [class*='__block'].chernovik .text__status::before { background-image: url('../img/svg/form-chernovik.svg'); }
 .application-form [class*='__title'] {
   margin-bottom: 3.75rem;
   max-width: 52.5rem;
