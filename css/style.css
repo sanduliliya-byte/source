@@ -58,11 +58,11 @@ header .navbar-inner .nav-item .nav-link {
   line-height: 1.3;
   transition: font-size 0.3s;
 }
-header .navbar-inner .profile {
+header .navbar .profile {
   flex-shrink: 0;
   position: relative;
 }
-header .navbar-inner .profile .profile-btn {
+header .navbar .profile .profile-btn {
   display: block;
   position: relative;
   width: 1.625rem;
@@ -70,8 +70,8 @@ header .navbar-inner .profile .profile-btn {
   border-radius: 50%;
   transition: 0.3s;
 }
-header .navbar-inner .profile .profile-btn::before,
-header .navbar-inner .profile .profile-btn::after {
+header .navbar .profile .profile-btn::before,
+header .navbar .profile .profile-btn::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -83,20 +83,20 @@ header .navbar-inner .profile .profile-btn::after {
   border-radius: 50%;
   border: 0;
 }
-header .navbar-inner .profile .profile-btn::before {
+header .navbar .profile .profile-btn::before {
   opacity: 1;
 }
-header .navbar-inner .profile .profile-btn::after {
+header .navbar .profile .profile-btn::after {
   opacity: 0;
 }
-header .navbar-inner .profile .profile-btn:hover::before {
+header .navbar .profile .profile-btn:hover::before {
   opacity: 0;
 }
-header .navbar-inner .profile .profile-btn:hover::after {
+header .navbar .profile .profile-btn:hover::after {
   opacity: 1;
 }
-header .navbar-inner .profile .profile-btn.profile-login::before { opacity: 0; }
-header .navbar-inner .profile .profile-btn.profile-login::after { opacity: 1; }
+header .navbar .profile .profile-btn.profile-login::before { opacity: 0; }
+header .navbar .profile .profile-btn.profile-login::after { opacity: 1; }
 header .profile-menu.dropdown-menu {
   margin-top: 1.6875rem;
   right: -4.25rem;
