@@ -1,10 +1,10 @@
 @media (max-width: 991px) {
   .main-page { padding-top: 4.75rem; }
   .back-page { margin-bottom: 2.5rem; }
-  header.hide { transform: translate(0, 0); }
+  header.menu-opened { transform: translate(0, 0) !important; }
   header .container { padding: 0 1rem; }
-  header .navbar-logo { width: 6.25rem; z-index: 10; }
-  .header--white .navbar-logo { width: 6.25rem; }
+  header .navbar-logo { width: 5.75rem; z-index: 10; }
+  .header--white .navbar-logo { width: 5.75rem; }
   .header--white.small .navbar-logo { width: 5.75rem; }
   .header--black.small .navbar-logo { width: 5.75rem; }
   header.menu-opened .navbar-logo { opacity: 1; }
@@ -162,6 +162,7 @@
   .header--white.menu-opened .profile-btn::before { background-image: url('../img/svg/profile-b.svg'); }
   header .navbar .profile .profile-btn.active::before { background-image: url('../img/svg/profile-p.svg'); }
   .header--white .navbar-nav { align-items: flex-start; margin-left: 0; padding: 0 1rem; }
+  .header--black .navbar-nav { align-items: flex-start; margin-left: 0; padding: 0 1rem; }
   .header--white .nav-link { color: #000; }
   .header--black .navbar-toggler.collapsed i { background: #000; }
   .header--black .navbar-toggler i { background: #000; }

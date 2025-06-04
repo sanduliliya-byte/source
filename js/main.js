@@ -289,31 +289,88 @@ $(document).ready(function(){
 
   } else {
 
+    function disablePageScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      console.log('Disable scroll triggered', scrollTop);
+
+      $('body')
+        .addClass('scroll-lock')
+        .css({
+          position: 'fixed',
+          top: -scrollTop + 'px',
+          width: '100%',
+        })
+        .data('scroll-position', scrollTop);
+    }
+
+    function enablePageScroll() {
+      const scrollTop = $('body').data('scroll-position') || 0;
+
+      // Отключаем плавную прокрутку временно
+      const $html = $('html');
+      const originalScrollBehavior = $html.css('scroll-behavior');
+      $html.css('scroll-behavior', 'auto');
+
+      $('body').removeClass('scroll-lock').css({ position: '', top: '', width: '' });
+      window.scrollTo(0, scrollTop);
+
+      // Возвращаем scroll-behavior, если было
+      setTimeout(() => {
+        if (originalScrollBehavior) {
+          $html.css('scroll-behavior', originalScrollBehavior);
+        } else {
+          $html.css('scroll-behavior', '');
+        }
+      }, 0); // или 50мс, если хочешь гарантировать
+    }
+
+    // Проверка на открытие меню
+    function checkMenuScrollLock() {
+      const isProfileMenuOpen = $('.profile-menu__mobile').is(':visible');
+      const isNavbarOpen = $('.navbar-collapse').hasClass('show');
+
+      if (isProfileMenuOpen || isNavbarOpen) {
+        disablePageScroll();
+      } else {
+        enablePageScroll();
+      }
+    }
+
     // Удалить стандартное поведение Bootstrap dropdown
     $('.profile-btn').removeClass('dropdown-toggle');
     $('.profile-menu.dropdown-menu').remove();
 
     // Бургер: открывает меню и закрывает меню профиля
     $('.navbar-toggler').on('click', function () {
-        const isBurgerOpening = !$('.navbar-collapse').hasClass('show');
+      const isBurgerOpening = !$('.navbar-collapse').hasClass('show');
 
-        // Закрыть меню профиля, если оно открыто
-        if ($('.profile-menu__mobile').is(':visible')) {
-            $('.profile-menu__mobile').stop(true, true).slideUp(250);
-            $('.profile-btn').removeClass('active');
-        }
+      // Закрыть меню профиля, если оно открыто
+      if ($('.profile-menu__mobile').is(':visible')) {
+          $('.profile-menu__mobile').stop(true, true).slideUp(250);
+          $('.profile-btn').removeClass('active');
+      }
 
-        // Добавить класс к хедеру, если бургер открывается
-        if (isBurgerOpening) {
-            $('header').addClass('menu-opened');
-        } else {
-            // Удалить класс только если меню профиля тоже закрыто
-            setTimeout(function () {
-                if (!$('.profile-menu__mobile').is(':visible') && !$('.navbar-collapse').hasClass('show')) {
-                    $('header').removeClass('menu-opened');
-                }
-            }, 300); // ждём окончания анимации бутстрапа
-        }
+      if (isBurgerOpening) {
+          $('header').addClass('menu-opened');
+      } else {
+          setTimeout(function () {
+              if (!$('.profile-menu__mobile').is(':visible') && !$('.navbar-collapse').hasClass('show')) {
+                  $('header').removeClass('menu-opened');
+              }
+          }, 300);
+      }
+    });
+
+    $('.navbar-collapse').on('shown.bs.collapse', function () {
+      checkMenuScrollLock();
+    });
+
+    $('.navbar-collapse').on('hidden.bs.collapse', function () {
+      checkMenuScrollLock();
+      if (!$('.profile-menu__mobile').is(':visible')) {
+        $('header').removeClass('menu-opened');
+      }
     });
 
     // Профиль: открывает мобильное меню и закрывает бургер
@@ -329,18 +386,59 @@ $(document).ready(function(){
         }
 
         if (isOpening) {
-            $profileMenu.stop(true, true).slideDown(250);
+            $profileMenu.stop(true, true).slideDown(250, checkMenuScrollLock);
             $(this).addClass('active');
             $('header').addClass('menu-opened');
         } else {
-            $profileMenu.stop(true, true).slideUp(250);
+            $profileMenu.stop(true, true).slideUp(250, checkMenuScrollLock);
             $(this).removeClass('active');
-
-            // Удалить класс у header, если бургер тоже закрыт
             if (!$('.navbar-collapse').hasClass('show')) {
                 $('header').removeClass('menu-opened');
             }
         }
+    });
+
+    $('.navbar-nav .nav-link').on('click', function (e) {
+      const href = $(this).attr('href');
+
+      // Проверяем, якорь ли это на текущей странице
+      const isAnchorOnSamePage = href.startsWith('#') || href.startsWith(window.location.origin + window.location.pathname + '#');
+
+      if (isAnchorOnSamePage) {
+        e.preventDefault(); // Отменяем переход, пока меню не закрылось
+
+        // Сохраняем якорь
+        const target = href.includes('#') ? href.split('#')[1] : '';
+
+        // Закрываем меню
+        if ($('.navbar-collapse').hasClass('show')) {
+          $('.navbar-toggler').trigger('click');
+        }
+        if ($('.profile-menu__mobile').is(':visible')) {
+          $('.profile-menu__mobile').slideUp(250);
+          $('.profile-btn').removeClass('active');
+        }
+
+        // Отключаем scroll lock сразу
+        enablePageScroll();
+
+        // Прокручиваем после короткой задержки
+        setTimeout(() => {
+          const targetElement = document.getElementById(target);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 300);
+      } else {
+        // Внешняя ссылка — просто закрываем меню
+        if ($('.navbar-collapse').hasClass('show')) {
+          $('.navbar-toggler').trigger('click');
+        }
+        if ($('.profile-menu__mobile').is(':visible')) {
+          $('.profile-menu__mobile').slideUp(250);
+          $('.profile-btn').removeClass('active');
+        }
+      }
     });
 
     $(document).on('hidden.bs.modal', function () {

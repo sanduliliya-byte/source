@@ -273,6 +273,9 @@ picture img {
     background-size: contain;
     overflow-y: auto;
   }
+  .scroll-lock {
+    overflow: hidden !important;
+  }
   body::-webkit-scrollbar {
     width: 0;
   }
