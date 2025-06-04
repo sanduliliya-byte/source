@@ -152,17 +152,13 @@ header::before {
   transform: translateY(0);
   pointer-events: none;
 }
-.header--white:hover { transform: translateY(0); }
 /*.header--white .container {
   padding: 0 5rem;
 }*/
 .header--white .navbar-inner .nav-item .nav-link { font-size: 1.0625rem; }
-.header--white .profile-btn::before {
-  background-image: url('../img/svg/profile-w.svg');
-}
-.header--white .profile-btn::after {
-  background-image: url('../img/svg/profile-w-2.svg');
-}
+.header--black .navbar-inner .nav-item .nav-link { font-size: 1.0625rem; }
+.header--white .profile-btn::before { background-image: url('../img/svg/profile-w.svg'); }
+.header--white .profile-btn::after { background-image: url('../img/svg/profile-w-2.svg'); }
 /*.header--white .navbar-nav { margin-left: 0; }*/
 .header--white .nav-link {
   color: #fff;
@@ -1598,3 +1594,7 @@ textarea.form-control.small {
   border: 0;
 }
 .ui-menu .ui-menu-item-wrapper:hover { color: #000; background: #f5f5f5; }
+
+@media (min-width: 992px) {
+  .header--white:hover { transform: translateY(0); }
+}
