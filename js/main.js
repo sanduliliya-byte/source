@@ -346,10 +346,13 @@ $(document).ready(function(){
     $(document).on('hidden.bs.modal', function () {
       $('.profile-btn').removeClass('active');
       $('header').removeClass('menu-opened');
-    });
+      if ($('.profile-menu__mobile').is(':visible')) {
+        $('.profile-menu__mobile').stop(true, true).slideUp(250);
+      }
 
-    $navbarMenu.on('hidden.bs.collapse', function () {
-      $body.removeClass('body-burger-opened');
+      if ($('.navbar-collapse').hasClass('show')) {
+        $('.navbar-toggler').trigger('click');
+      }
     });
 
     const $body = $('body');
