@@ -128,7 +128,7 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 5.125rem 1rem 4rem;
+    padding: 5.125rem 1rem 5rem;
     height: 100vh;
   }
   header .profile-menu__mobile .btn {
