@@ -1,5 +1,5 @@
 @media (max-width: 991px) {
-  .main-page { padding-top: 8.75rem; }
+  .main-page { padding-top: 4.75rem; }
   .back-page { margin-bottom: 2.5rem; }
   header.hide { transform: translate(0, 0); }
   header .container { padding: 0 1rem; }
@@ -128,7 +128,7 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 5.125rem 1rem 1.5rem;
+    padding: 5.125rem 1rem 4rem;
     height: 100vh;
   }
   header .profile-menu__mobile .btn {
