@@ -76,7 +76,7 @@
     height: 100vh;
   }
   header .navbar-inner .nav-item {
-    margin: 0 0 .75rem;
+    margin: 0 0 2rem;
     text-align: center;
   }
   header .navbar-inner .nav-item:last-child {
