@@ -343,6 +343,15 @@ $(document).ready(function(){
         }
     });
 
+    $(document).on('hidden.bs.modal', function () {
+      $('.profile-btn').removeClass('active');
+      $('header').removeClass('menu-opened');
+    });
+
+    $navbarMenu.on('hidden.bs.collapse', function () {
+      $body.removeClass('body-burger-opened');
+    });
+
     const $body = $('body');
     const $navbarMenu = $('#navbarMenu');
 

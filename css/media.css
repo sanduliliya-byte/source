@@ -5,16 +5,16 @@
   header .container { padding: 0 1rem; }
   header .navbar-logo { width: 6.25rem; z-index: 10; }
   .header--white .navbar-logo { width: 6.25rem; }
-  .header--white.small .navbar-logo { width: 92px; }
-  .header--black.small .navbar-logo { width: 92px; }
+  .header--white.small .navbar-logo { width: 5.75rem; }
+  .header--black.small .navbar-logo { width: 5.75rem; }
   header.menu-opened .navbar-logo { opacity: 1; }
   header .navbar-toggler {
     display: block;
     position: relative;
-    margin-left: 24px;
+    margin-left: 1.5rem;
     padding: 0;
-    width: 24px;
-    height: 20px;
+    width: 1.5rem;
+    height: 1.25rem;
     border: 0;
     border-radius: 0;
     z-index: 1;
@@ -25,7 +25,7 @@
     position: absolute;
     left: 50%;
     width: 100%;
-    height: 2px;
+    height: 0.125rem;
     background: #000;
     border-radius: 10rem;
     transition: 0.3s;
@@ -59,9 +59,9 @@
   header .dropdown-menu[data-bs-popper] { top: 0; }
   header .navbar-expand-lg {
     padding: 0;
-    height: 56px;
+    height: 3.5rem;
   }
-  header.small .navbar-expand-lg { height: 56px; }
+  header.small .navbar-expand-lg { height: 3.5rem; }
   header .navbar-collapse {
     position: absolute;
     top: 0;
@@ -72,7 +72,7 @@
   header .navbar-inner {
     flex-direction: column;
     justify-content: flex-start;
-    padding-top: 96px;
+    padding-top: 6rem;
     height: 100vh;
   }
   header .navbar-inner .nav-item {
@@ -83,17 +83,17 @@
     margin: 0;
   }
   header .navbar-inner .nav-item .nav-link {
-    font-size: 20px;
+    font-size: 1.25rem;
     line-height: 1.3;
   }
-  .header--white .navbar-inner .nav-item .nav-link { font-size: 20px; }
+  .header--white .navbar-inner .nav-item .nav-link { font-size: 1.25rem; }
   header .navbar .profile {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-left: auto;
   }
-  header .navbar .profile .profile-btn { width: 24px; height: 24px; z-index: 1; }
+  header .navbar .profile .profile-btn { width: 1.5rem; height: 1.5rem; z-index: 1; }
   header .profile-menu.dropdown-menu {
     position: absolute;
     top: 0;
@@ -128,26 +128,26 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 82px 16px 24px;
+    padding: 5.125rem 1rem 1.5rem;
     height: 100vh;
   }
   header .profile-menu__mobile .btn {
-    margin-bottom: 32px;
+    margin-bottom: 2rem;
     padding: 0;
     width: 100%;
-    height: 54px;
-    font-size: 14px;
+    height: 3.375rem;
+    font-size: 0.875rem;
   }
   header .profile-menu__mobile ul { margin-bottom: auto; }
-  header .profile-menu__mobile ul li:not(:last-child) { margin-bottom: 32px; }
+  header .profile-menu__mobile ul li:not(:last-child) { margin-bottom: 2rem; }
   header .profile-menu__mobile ul li a {
     color: var(--c-grey);
-    font-size: 20px;
+    font-size: 1.25rem;
     line-height: 1;
   }
   header .profile-menu__mobile .exit {
     color: var(--c-red);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.3;
   }
   .body-burger-opened header { transform: translateY(0%) !important; }
@@ -161,7 +161,7 @@
   .header--white .profile-btn::before { background-image: url('../img/svg/profile-w.svg'); }
   .header--white.menu-opened .profile-btn::before { background-image: url('../img/svg/profile-b.svg'); }
   header .navbar .profile .profile-btn.active::before { background-image: url('../img/svg/profile-p.svg'); }
-  .header--white .navbar-nav { align-items: flex-start; margin-left: 0; padding: 0 16px; }
+  .header--white .navbar-nav { align-items: flex-start; margin-left: 0; padding: 0 1rem; }
   .header--white .nav-link { color: #000; }
   .header--black .navbar-toggler.collapsed i { background: #000; }
   .header--black .navbar-toggler i { background: #000; }
