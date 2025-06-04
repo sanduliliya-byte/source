@@ -422,13 +422,16 @@ $(document).ready(function(){
         // Отключаем scroll lock сразу
         enablePageScroll();
 
-        // Прокручиваем после короткой задержки
+        // Делаем плавную прокрутку только после следующего кадра рендера,
+        // когда scroll lock точно снят
         setTimeout(() => {
-          const targetElement = document.getElementById(target);
-          if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 300);
+          requestAnimationFrame(() => {
+            const targetElement = document.getElementById(target);
+            if (targetElement) {
+              targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        }, 350);
       } else {
         // Внешняя ссылка — просто закрываем меню
         if ($('.navbar-collapse').hasClass('show')) {
