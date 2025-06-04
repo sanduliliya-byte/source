@@ -424,14 +424,17 @@ $(document).ready(function(){
 
         // Делаем плавную прокрутку только после следующего кадра рендера,
         // когда scroll lock точно снят
-        setTimeout(() => {
+        const scrollToTarget = () => {
           requestAnimationFrame(() => {
             const targetElement = document.getElementById(target);
             if (targetElement) {
               targetElement.scrollIntoView({ behavior: 'smooth' });
             }
           });
-        }, 350);
+        };
+
+        // Слушаем окончание slideUp/slideDown или используем точную задержку
+        setTimeout(scrollToTarget, 400);
       } else {
         // Внешняя ссылка — просто закрываем меню
         if ($('.navbar-collapse').hasClass('show')) {
