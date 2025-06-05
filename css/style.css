@@ -20,6 +20,7 @@ header {
   transition: 0.3s;
   z-index: 100;
 }
+.nav-link { color: #000; }
 header .navbar-logo {
   display: block;
   width: 8.375rem;
