@@ -72,6 +72,7 @@ $(document).ready(function(){
   });
 
   let lastScroll = 0;
+  const scrollThreshold = 10; // Порог для безопасности
 
   lenis.on('scroll', () => {
     const scrollY = lenis.scroll;
@@ -84,10 +85,11 @@ $(document).ready(function(){
       $header.removeClass('small header--black');
     }
 
-    // hide — если скроллим вниз
-    if (scrollY > lastScroll) {
+    const delta = scrollY - lastScroll;
+
+    if (delta > scrollThreshold) {
       $header.addClass('hide');
-    } else if (scrollY < lastScroll) {
+    } else if (delta < -scrollThreshold) {
       $header.removeClass('hide');
     }
 
