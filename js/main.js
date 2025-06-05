@@ -399,69 +399,68 @@ $(document).ready(function(){
     });
 
     $('.navbar-nav .nav-link').on('click', function (e) {
-  const href = $(this).attr('href');
+      const href = $(this).attr('href');
 
-  // Проверяем, якорь ли это на текущей странице
-  const isAnchorOnSamePage =
-    href.startsWith('#') ||
-    href.startsWith(window.location.origin + window.location.pathname + '#');
+      // Проверяем, якорь ли это на текущей странице
+      const isAnchorOnSamePage =
+        href.startsWith('#') ||
+        href.startsWith(window.location.origin + window.location.pathname + '#');
 
-  if (isAnchorOnSamePage) {
-    e.preventDefault(); // Отменяем переход
+      if (isAnchorOnSamePage) {
+        e.preventDefault(); // Отменяем переход
 
-    const target = href.includes('#') ? href.split('#')[1] : '';
+        const target = href.includes('#') ? href.split('#')[1] : '';
 
-    // Закрываем меню
-    if ($('.navbar-collapse').hasClass('show')) {
-      $('.navbar-toggler').trigger('click');
-    }
-    if ($('.profile-menu__mobile').is(':visible')) {
-      $('.profile-menu__mobile').slideUp(250);
-      $('.profile-btn').removeClass('active');
-    }
+        // Закрываем меню
+        if ($('.navbar-collapse').hasClass('show')) {
+          $('.navbar-toggler').trigger('click');
+        }
+        if ($('.profile-menu__mobile').is(':visible')) {
+          $('.profile-menu__mobile').slideUp(250);
+          $('.profile-btn').removeClass('active');
+        }
 
-    // Отключаем scroll lock
-    enablePageScroll();
+        // Отключаем scroll lock
+        enablePageScroll();
 
-    // Плавный скролл и скрытие хедера после появления якоря в зоне видимости
-    const scrollToTarget = () => {
-      requestAnimationFrame(() => {
-        const targetElement = document.getElementById(target);
-        if (!targetElement) return;
+        // Плавный скролл и скрытие хедера после появления якоря в зоне видимости
+        const scrollToTarget = () => {
+          requestAnimationFrame(() => {
+            const targetElement = document.getElementById(target);
+            if (!targetElement) return;
 
-        // Наблюдатель, чтобы понять, когда элемент вошёл в зону видимости
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            if (entries[0].isIntersecting) {
-              $('header').addClass('hide');
-              obs.disconnect(); // Остановить наблюдение
-            }
-          },
-          {
-            threshold: 0.6 // 60% элемента видно
-          }
-        );
+            // Наблюдатель, чтобы понять, когда элемент вошёл в зону видимости
+            const observer = new IntersectionObserver(
+              (entries, obs) => {
+                if (entries[0].isIntersecting) {
+                  $('header').addClass('hide');
+                  obs.disconnect(); // Остановить наблюдение
+                }
+              },
+              {
+                threshold: 0.6 // 60% элемента видно
+              }
+            );
 
-        observer.observe(targetElement);
+            observer.observe(targetElement);
 
-        // Запускаем прокрутку
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-      });
-    };
+            // Запускаем прокрутку
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          });
+        };
 
-    setTimeout(scrollToTarget, 400); // Подождать завершения slideUp
-  } else {
-    // Внешняя ссылка — просто закрываем меню
-    if ($('.navbar-collapse').hasClass('show')) {
-      $('.navbar-toggler').trigger('click');
-    }
-    if ($('.profile-menu__mobile').is(':visible')) {
-      $('.profile-menu__mobile').slideUp(250);
-      $('.profile-btn').removeClass('active');
-    }
-  }
-});
-
+        setTimeout(scrollToTarget, 400); // Подождать завершения slideUp
+      } else {
+        // Внешняя ссылка — просто закрываем меню
+        if ($('.navbar-collapse').hasClass('show')) {
+          $('.navbar-toggler').trigger('click');
+        }
+        if ($('.profile-menu__mobile').is(':visible')) {
+          $('.profile-menu__mobile').slideUp(250);
+          $('.profile-btn').removeClass('active');
+        }
+      }
+    });
 
     $(document).on('hidden.bs.modal', function () {
       $('.profile-btn').removeClass('active');
