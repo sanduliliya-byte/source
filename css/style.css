@@ -1046,7 +1046,7 @@ textarea.form-control.small {
   color: var(--c-grey);
   cursor: default;
 }
-.form-hint [class*="__text"] i { color: var(--c-purple); font-style: normal; }
+.form-hint [class*="__text"] i { color: var(--c-purple); font-style: normal; cursor: pointer; }
 .form-hint [class*="__bubble"] {
   position: absolute;
   top: -1rem;
