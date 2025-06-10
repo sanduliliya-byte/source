@@ -72,7 +72,7 @@ $(document).ready(function(){
   });
 
   let lastScroll = 0;
-  const scrollThreshold = 10; // Порог для безопасности
+  const scrollThreshold = 6; // Порог для безопасности
 
   lenis.on('scroll', () => {
     const scrollY = lenis.scroll;
