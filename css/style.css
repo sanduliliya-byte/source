@@ -1123,9 +1123,13 @@ textarea.form-control.small {
 .form-radio input:checked + i::before {
   opacity: 1;
 }
+.form-checkboxes {
+  margin-bottom: 2.375rem;
+}
 .form-checkbox {
   margin-bottom: 2.375rem;
 }
+.form-checkboxes .form-checkbox { margin-bottom: 1rem; }
 .form-checkbox label {
   display: flex;
   align-items: flex-start;
