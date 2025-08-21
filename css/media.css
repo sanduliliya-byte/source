@@ -932,4 +932,69 @@
   .instruction img {
     margin: 2rem 0 2rem;
   }
+  .modal-vote {
+    & .modal__title { margin-bottom: 0.25rem; }
+    & .modal__text-body { margin-bottom: 0.625rem; }
+    & .modal-vote__start .btn { margin-top: 2rem; width: 100%; }
+    & .modal-vote__progress {
+      margin: 0 auto 1.75rem;
+      width: 100%;
+      & .modal__text {
+        margin-bottom: 0.25rem;
+      }
+      & .modal-vote__progress-bar {
+        height: 0.25rem;
+      }
+    }
+    & .modal-vote__img {
+      margin-bottom: 1.75rem;
+      right: 0;
+      width: 100%;
+      height: 12rem;
+      & .img {
+        display: none;
+        position: absolute;
+        left: 50%;
+        width: 30.1875rem;
+        height: 100%;
+        transform: translate(-50%, 0);
+        z-index: 0;
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          background-repeat: no-repeat;
+          background-position: 50%;
+          background-size: contain;
+          transform: translate(-50%, -50%);
+        }
+        & img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      &.modal-vote--skip .img.active::before { width: 3rem; height: 3rem; }
+      &.modal-vote--superlike .img.active::before { width: 3.5rem; height: 3.5rem; }
+      &.modal-vote--like .img.active::before { width: 3rem; height: 3rem; }
+    }
+    & .modal-vote__btns {
+      & div {
+        margin: 0 0.875rem;
+        width: auto;
+        & i { margin-bottom: 0.75rem; }
+        & p { font-size: 0.875rem; }
+        &.modal-vote__btn-skip i { width: 3rem; height: 3rem; }
+        &.modal-vote__btn-superlike i { width: 3.5rem; height: 3.5rem; }
+        &.modal-vote__btn-like i { width: 3rem; height: 3rem; }
+      }
+    }
+    & .modal-vote__end {
+      & img { margin: 0 auto 0.5rem; width: 4.5rem; }
+      & .btns { margin-top: 42vh; }
+      & .btn { width: 100%; }
+    }
+  }
 }

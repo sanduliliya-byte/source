@@ -1,5 +1,93 @@
 $(document).ready(function(){
 
+  // Голосование START
+    let currentSlide = 1;
+    const totalSlides = 4;
+    let votingHistory = [];
+
+    // Обработчик клика на кнопку "Голосовать"
+    $('.modal-vote__start .btn-purple').on('click', function(e) {
+        e.preventDefault();
+        $('.modal-vote__start').hide();
+        $('.modal-vote__current').show();
+        updateProgress();
+    });
+
+    // Функция обновления прогрессбара
+    function updateProgress() {
+        const percentage = (currentSlide / totalSlides) * 100;
+        $('.modal-vote__progress .modal__text').text(currentSlide + ' из ' + totalSlides);
+        $('.modal-vote__progress-bar i').css('width', percentage + '%');
+    }
+
+    // Функция переключения слайда
+    function nextSlide() {
+        // Убираем классы голосования с контейнера
+        $('.modal-vote__img')
+            .removeClass('modal-vote--skip modal-vote--superlike modal-vote--like');
+
+        if (currentSlide > totalSlides) {
+            // Если это последний слайд, показываем завершающий экран
+            $('.modal-vote__current').hide();
+            $('.modal-vote__end').show();
+        } else {
+            // Переключаем активный слайд
+            const $currentActive = $('.modal-vote__img .img.active');
+            const $currentNext = $('.modal-vote__img .img.next');
+            const $nextImg = $currentActive.next('.img');
+
+            // Убираем классы у текущих элементов
+            $currentActive.removeClass('active');
+            $currentNext.removeClass('next');
+
+            if ($nextImg.length) {
+                // Устанавливаем новый активный слайд
+                $nextImg.addClass('active');
+
+                // Устанавливаем следующий слайд (если существует)
+                const $newNext = $nextImg.next('.img');
+                if ($newNext.length) {
+                    $newNext.addClass('next');
+                }
+            }
+        }
+    }
+
+    // Функция обработки голоса
+    function handleVote(voteType) {
+      // Записываем результат голосования
+      votingHistory.push({
+          slide: currentSlide,
+          vote: voteType
+      });
+
+      // Добавляем класс к контейнеру с изображениями
+      $('.modal-vote__img')
+          .removeClass('modal-vote--skip modal-vote--superlike modal-vote--like')
+          .addClass('modal-vote--' + voteType);
+
+      // Сразу обновляем прогресс (увеличиваем текущий слайд)
+      currentSlide++;
+      updateProgress();
+
+      // Через небольшую задержку переходим к следующему слайду
+      setTimeout(nextSlide, 1000);
+  }
+
+    // Обработчики кликов на кнопки голосования
+    $('.modal-vote__btn-skip').on('click', function() {
+        handleVote('skip');
+    });
+
+    $('.modal-vote__btn-superlike').on('click', function() {
+        handleVote('superlike');
+    });
+
+    $('.modal-vote__btn-like').on('click', function() {
+        handleVote('like');
+    });
+  // Голосование END
+
   // KV Высота START
     function checkKvHeight() {
       const $kvCircles = $('.kv__circles');

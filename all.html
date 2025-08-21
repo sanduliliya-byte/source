@@ -96,12 +96,60 @@
         <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-text-02">Вам отправлено письмо с временным паролем. Используйте его для авторизации</a></li>
         <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-text-03">Инструкция попап</a></li>
     </ul>
+    <ul>
+        <li><h1>Народное голосование</h1></li>
+        <li><a class="" href="" data-bs-toggle="modal" data-bs-target="#modal-popup-vote">Народное голосование</a></li>
+    </ul>
 </div>
 
 <!-- <div class="cookie">
     <p>Для улучшения работы сайта и его взаимодействия с пользователями мы используем файлы cookie. Продолжая работу с сайтом, Вы разрешаете использование cookie-файлов. Вы всегда можете отключить файлы cookie в настройках Вашего браузера.</p>
     <button class="btn btn-green">Принять</button>
 </div> -->
+
+<div class="modal fade modal-vote" id="modal-popup-vote" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <div class="modal-vote__start" style="display: block;">
+                    <h3 class="modal__title">Народное голосование</h3>
+                    <p class="modal__text modal__text-top">Выберите понравившегося номинанта</p>
+                    <p class="modal__text modal__text-body">В народном голосовании представлены картинки из всех категорий и номинаций премии.</p>
+                    <p class="modal__text modal__text-body">На каждом шаге голосования нужно выбрать одну из двух картинок.</p>
+                    <p class="modal__text modal__text-body">Нажатие на одну из картинок означает, что она проходит на следующий шаг, в котором вы вновь выберите одну из двух картинок. Картинка, которая дойдет до последнего шага в голосовании, в итоге получает ваш голос.</p>
+                    <p class="modal__text modal__text-body">Картинка набравшая максимальное число голосов от пользователей станет победителем народного голосования.</p>
+                    <div class="btns btns-center"><a class="btn btn-purple" href="">Голосовать</a></div>
+                </div>
+                <div class="modal-vote__current" style="display: none;">
+                    <h3 class="modal__title">Народное голосование</h3>
+                    <p class="modal__text modal__text-top">Выберите понравившегося номинанта<br> из категории “Диваны”</p>
+                    <div class="modal-vote__progress">
+                        <p class="modal__text">1 из 20</p>
+                        <div class="modal-vote__progress-bar"><i></i></div>
+                    </div>
+                    <div class="modal-vote__img">
+                        <div class="img active"><img src="img/temp/01.jpg" alt=""></div>
+                        <div class="img next"><img src="img/temp/02.jpg" alt=""></div>
+                        <div class="img"><img src="img/temp/03.jpg" alt=""></div>
+                        <div class="img"><img src="img/temp/04.jpg" alt=""></div>
+                    </div>
+                    <div class="modal-vote__btns">
+                        <div class="modal-vote__btn-skip"><i></i><p>Скип</p></div>
+                        <div class="modal-vote__btn-superlike"><i></i><p>Суперлайк</p></div>
+                        <div class="modal-vote__btn-like"><i></i><p>Лайк</p></div>
+                    </div>
+                </div>
+                <div class="modal-vote__end" style="display: none;">
+                    <img src="img/vote/end.svg" alt="">
+                    <h3 class="modal__title">Голосование завершено!</h3>
+                    <p class="modal__text">Спасибо за ваши голоса</p>
+                    <div class="btns btns-center"><a class="btn btn-purple" href="">На главную</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="modal fade modal-big" id="modal-popup-form-01" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
