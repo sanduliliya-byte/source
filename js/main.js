@@ -588,56 +588,124 @@ $(document).ready(function(){
 
     if ($('.nominations').length) {
       $(function () {
-        const $selector = $('.nav-tabs__selector');
-        const $btn = $selector.find('.nav-tabs__selector--btn');
-        const $list = $selector.find('.nav-tabs__selector--list');
+        // Функция для инициализации селектора
+        function initSelector($selector) {
+          const $btn = $selector.find('.nav-tabs__selector--btn');
+          const $list = $selector.find('.nav-tabs__selector--list');
+          const isUpSelector = $selector.hasClass('nav-tabs__selector--up');
+          const isDownSelector = $selector.hasClass('nav-tabs__selector--down');
 
-        // Открыть/закрыть список плавно
-        $btn.on('click', function (e) {
-          e.preventDefault();
-          if ($list.is(':visible')) {
-            $list.stop(true, true).slideUp(200);
-            $selector.removeClass('open');
-          } else {
-            $list.stop(true, true).slideDown(200);
-            $selector.addClass('open');
-          }
-        });
-
-        // Клик по пункту списка
-        $list.on('click', 'li', function () {
-          const $clickedItem = $(this);
-          const tabId = $clickedItem.data('tab');
-          const $tabBtn = $('#' + tabId);
-
-          if ($tabBtn.length) {
-            $tabBtn.trigger('click'); // активируем таб
-            $btn.text($clickedItem.text());
-            $list.find('li').removeClass('active');
-            $clickedItem.addClass('active');
-            $list.stop(true, true).slideUp(200);
-            $selector.removeClass('open');
-          }
-        });
-
-        // Закрытие при клике вне
-        $(document).on('click', function (e) {
-          if (!$(e.target).closest('.nav-tabs__selector').length) {
+          // Открыть/закрыть список плавно
+          $btn.on('click', function (e) {
+            e.preventDefault();
             if ($list.is(':visible')) {
               $list.stop(true, true).slideUp(200);
               $selector.removeClass('open');
+            } else {
+              $list.stop(true, true).slideDown(200);
+              $selector.addClass('open');
             }
+          });
+
+          // Клик по пункту списка
+          $list.on('click', 'li', function () {
+            const $clickedItem = $(this);
+            const tabId = $clickedItem.data('tab');
+
+            // Определяем какой тип таба активировать
+            if (isUpSelector) {
+              // Активируем основной таб
+              const $tabBtn = $('#' + tabId);
+              if ($tabBtn.length) {
+                $tabBtn.trigger('click');
+                $btn.text($clickedItem.text());
+                $list.find('li').removeClass('active');
+                $clickedItem.addClass('active');
+                $list.stop(true, true).slideUp(200);
+                $selector.removeClass('open');
+              }
+            } else if (isDownSelector) {
+              // Активируем внутренний таб
+              const $tabBtn = $('#' + tabId + '-tab');
+              if ($tabBtn.length) {
+                $tabBtn.trigger('click');
+                $btn.text($clickedItem.text());
+                $list.find('li').removeClass('active');
+                $clickedItem.addClass('active');
+                $list.stop(true, true).slideUp(200);
+                $selector.removeClass('open');
+              }
+            }
+          });
+
+          // Закрытие при клике вне
+          $(document).on('click', function (e) {
+            if (!$(e.target).closest('.nav-tabs__selector').length) {
+              if ($list.is(':visible')) {
+                $list.stop(true, true).slideUp(200);
+                $selector.removeClass('open');
+              }
+            }
+          });
+
+          // Инициализация текста и активного пункта
+          if (isUpSelector) {
+            const activeTabId = $('.nav-tabs .nav-link.active').attr('id');
+            const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
+            if ($activeLi.length) {
+              $btn.text($activeLi.text());
+              $list.find('li').removeClass('active');
+              $activeLi.addClass('active');
+            }
+          } else if (isDownSelector) {
+            const activeTabId = $('#nominationsTabs_inn-1 .nav-link.active').attr('id');
+            const $activeLi = $list.find(`li[data-tab="${activeTabId.replace('-tab', '')}"]`);
+            if ($activeLi.length) {
+              $btn.text($activeLi.text());
+              $list.find('li').removeClass('active');
+              $activeLi.addClass('active');
+            }
+          }
+        }
+
+        // Инициализируем оба селектора
+        $('.nav-tabs__selector--up').each(function() {
+          initSelector($(this));
+        });
+
+        $('.nav-tabs__selector--down').each(function() {
+          initSelector($(this));
+        });
+
+        // Обработчик изменения основных табов для обновления верхнего селектора
+        $('.nav-tabs .nav-link').on('shown.bs.tab', function (e) {
+          const activeTabId = $(e.target).attr('id');
+          const $upSelector = $('.nav-tabs__selector--up');
+          const $list = $upSelector.find('.nav-tabs__selector--list');
+          const $btn = $upSelector.find('.nav-tabs__selector--btn');
+          const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
+          
+          if ($activeLi.length) {
+            $btn.text($activeLi.text());
+            $list.find('li').removeClass('active');
+            $activeLi.addClass('active');
           }
         });
 
-        // Инициализация текста и активного пункта
-        const activeTabId = $('.nav-tabs .nav-link.active').attr('id');
-        const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
-        if ($activeLi.length) {
-          $btn.text($activeLi.text());
-          $list.find('li').removeClass('active');
-          $activeLi.addClass('active');
-        }
+        // Обработчик изменения внутренних табов для обновления нижнего селектора
+        $('#nominationsTabs_inn-1 .nav-link').on('shown.bs.tab', function (e) {
+          const activeTabId = $(e.target).attr('id').replace('-tab', '');
+          const $downSelector = $('.nav-tabs__selector--down');
+          const $list = $downSelector.find('.nav-tabs__selector--list');
+          const $btn = $downSelector.find('.nav-tabs__selector--btn');
+          const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
+          
+          if ($activeLi.length) {
+            $btn.text($activeLi.text());
+            $list.find('li').removeClass('active');
+            $activeLi.addClass('active');
+          }
+        });
       });
     }
 

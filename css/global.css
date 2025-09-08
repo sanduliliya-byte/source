@@ -306,15 +306,15 @@ picture img {
     line-height: 1.5;
   }
   .container {
-    padding: 0 1rem;
+    padding: 0 0.625rem;
     max-width: 100%;
   }
   .row {
-    margin-right: -1rem;
-    margin-left: -1rem;
+    margin-right: -0.625rem;
+    margin-left: -0.625rem;
   }
   .row > * {
-    padding: 0 1rem;
+    padding: 0 0.625rem;
   }
   .link {
     font-size: .8125rem;
