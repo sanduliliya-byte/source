@@ -620,6 +620,7 @@ footer .footer__right p {
   margin-right: .8125rem;
   width: 19.625rem;
   opacity: 0;
+  transition: 0.3s;
 }
 .jury .jury__slider .swiper-slide-active { opacity: 1; }
 .jury .jury__slider .swiper-slide-next { opacity: 1; }
