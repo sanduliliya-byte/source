@@ -943,7 +943,8 @@
     margin: 2rem 0 2rem;
   }
   .modal-vote {
-    & .modal__title { margin-bottom: 0.25rem; }
+    & .modal-body { padding-top: 5rem; }
+    & .modal__title { margin-bottom: 0.25rem; font-size: 2rem; }
     & .modal__text-body { margin-bottom: 0.625rem; }
     & .modal-vote__start .btn { margin-top: 2rem; width: 100%; }
     & .modal-vote__progress {
@@ -1003,7 +1004,7 @@
     }
     & .modal-vote__end {
       & img { margin: 0 auto 0.5rem; width: 4.5rem; }
-      & .btns { margin-top: 42vh; }
+      & .btns { margin-top: 30vh; }
       & .btn { width: 100%; }
     }
   }

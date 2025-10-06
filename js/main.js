@@ -11,6 +11,10 @@ $(document).ready(function(){
         $('.modal-vote__start').hide();
         $('.modal-vote__current').show();
         updateProgress();
+
+        setTimeout(function() {
+            $('.modal-vote').scrollTop(0);
+        }, 10);
     });
 
     // Функция обновления прогрессбара
@@ -77,14 +81,26 @@ $(document).ready(function(){
     // Обработчики кликов на кнопки голосования
     $('.modal-vote__btn-skip').on('click', function() {
         handleVote('skip');
+        $(this).addClass('active');
+        setTimeout( function () {
+          $('.modal-vote__btns div').removeClass('active');
+        },600);
     });
 
     $('.modal-vote__btn-superlike').on('click', function() {
         handleVote('superlike');
+        $(this).addClass('active');
+        setTimeout( function () {
+          $('.modal-vote__btns div').removeClass('active');
+        },600);
     });
 
     $('.modal-vote__btn-like').on('click', function() {
+        $(this).addClass('active');
         handleVote('like');
+        setTimeout( function () {
+          $('.modal-vote__btns div').removeClass('active');
+        },600);
     });
   // Голосование END
 
