@@ -1674,17 +1674,18 @@ textarea.form-control.small {
         object-fit: cover;
       }
     }
-    &.modal-vote--skip .img.active::before { animation: scale_vote 0.3s ease-in-out forwards; }
-    &.modal-vote--superlike .img.active::before { animation: scale_vote 0.3s ease-in-out forwards; }
-    &.modal-vote--like .img.active::before { animation: scale_vote 0.3s ease-in-out forwards; }
+    &.modal-vote--skip .img.active::before { animation: scale_vote 0.15s ease-in-out forwards; }
+    &.modal-vote--superlike .img.active::before { animation: scale_vote 0.15s ease-in-out forwards; }
+    &.modal-vote--like .img.active::before { animation: scale_vote 0.15s ease-in-out forwards; }
     &.modal-vote--skip .img.active::before { width: 4.5rem; height: 4.5rem; background-image: url('../img/vote/skip.svg'); }
     &.modal-vote--superlike .img.active::before { width: 6rem; height: 6rem; background-image: url('../img/vote/superlike.svg'); }
     &.modal-vote--like .img.active::before { width: 4.5rem; height: 4.5rem; background-image: url('../img/vote/like.svg'); }
-    & .img.active { display: block; z-index: 1; }
-    & .img.next { display: block; opacity: 0.4; z-index: 0; }
-    &.modal-vote--skip .img.active { left: 0; transform: translate(-100%, 0); transition: 1s ease-in-out; }
-    &.modal-vote--superlike .img.active { left: 0; transform: translate(100%, 0); transition: 1s ease-in-out; }
-    &.modal-vote--like .img.active { left: 0; transform: translate(100%, 0); transition: 1s ease-in-out; }
+    & .img.active { display: block; transform: translate(-50%, 0) scale(1); z-index: 1; }
+    & .img.next { display: block; opacity: 0.2; transform: translate(-50%, 0) scale(0.8); z-index: 0; }
+    & .img.next.clicked { transform: translate(-50%, 0) scale(1); opacity: 1; transition: 0.8s; }
+    &.modal-vote--skip .img.active { left: 0; transform: translate(-100%, 0); transition: 0.5s ease-in-out; }
+    &.modal-vote--superlike .img.active { left: 0; transform: translate(100%, 0); transition: 0.5s ease-in-out; }
+    &.modal-vote--like .img.active { left: 0; transform: translate(100%, 0); transition: 0.5s ease-in-out; }
   }
   & .modal-vote__btns {
     display: flex;

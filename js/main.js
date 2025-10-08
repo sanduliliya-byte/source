@@ -30,6 +30,8 @@ $(document).ready(function(){
         $('.modal-vote__img')
             .removeClass('modal-vote--skip modal-vote--superlike modal-vote--like');
 
+        $('.modal-vote__img .img.next').removeClass('clicked');
+
         if (currentSlide > totalSlides) {
             // Если это последний слайд, показываем завершающий экран
             $('.modal-vote__current').hide();
@@ -76,31 +78,34 @@ $(document).ready(function(){
 
       // Через небольшую задержку переходим к следующему слайду
       setTimeout(nextSlide, 1000);
-  }
+    }
 
     // Обработчики кликов на кнопки голосования
     $('.modal-vote__btn-skip').on('click', function() {
+      $('.modal-vote__img .img.next').addClass('clicked')
         handleVote('skip');
         $(this).addClass('active');
         setTimeout( function () {
           $('.modal-vote__btns div').removeClass('active');
-        },600);
+        },100);
     });
 
     $('.modal-vote__btn-superlike').on('click', function() {
+      $('.modal-vote__img .img.next').addClass('clicked')
         handleVote('superlike');
         $(this).addClass('active');
         setTimeout( function () {
           $('.modal-vote__btns div').removeClass('active');
-        },600);
+        },100);
     });
 
     $('.modal-vote__btn-like').on('click', function() {
+      $('.modal-vote__img .img.next').addClass('clicked')
         $(this).addClass('active');
         handleVote('like');
         setTimeout( function () {
           $('.modal-vote__btns div').removeClass('active');
-        },600);
+        },100);
     });
   // Голосование END
 
