@@ -1671,7 +1671,7 @@ textarea.form-control.small {
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
       }
     }
     &.modal-vote--skip .img.active::before { animation: scale_vote 0.15s ease-in-out forwards; }
