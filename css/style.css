@@ -1560,7 +1560,9 @@ textarea.form-control.small {
 .modal-gallery::before,
 .modal-gallery::after { display: none; }
 
-.modal-gallery .modal-dialog { max-width: 50vw; }
+.modal-gallery { background: rgba(0, 0, 0, 0) !important; }
+
+.modal-gallery .modal-dialog { max-width: 60vw; }
 
 .modal-gallery .modal-content {
   background: rgba(0, 0, 0, 0);
@@ -1570,10 +1572,10 @@ textarea.form-control.small {
 }
 
 .modal-gallery .modal-close {
-  top: 32px;
-  right: 32px;
-  width: 32px;
-  height: 32px;
+  top: 2rem;
+  right: 2rem;
+  width: 2rem;
+  height: 2rem;
   background: url('../img/svg/close-2-w.svg') no-repeat 50%/contain;
 }
 
@@ -1582,8 +1584,7 @@ textarea.form-control.small {
 .modal-gallery img {
   display: block;
   width: 100%;
-  height: calc(100vh - (var(--bs-modal-margin) * 2));
-  height: calc(100svh - (var(--bs-modal-margin) * 2));
+  height: auto;
   max-height: 90vh;
   max-height: 90svh;
   object-fit: contain;

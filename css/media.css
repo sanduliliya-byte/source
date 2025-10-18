@@ -914,6 +914,9 @@
     width: 100%;
   }
   .modal .form .btns { margin-top: 1.875rem; width: 100%; }
+
+  .modal-gallery .modal-dialog { max-width: 90vw; }
+
   .page-404 {
     margin-bottom: 0;
     padding: 0 0 1.375rem;
