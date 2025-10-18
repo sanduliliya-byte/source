@@ -1,159 +1,190 @@
 $(document).ready(function(){
 
-  //  Увеличение картинки START
-    $(function () {
-      const scale = 1.85;
-      let wasDragging = false;
-      let isDragging = false;
-      let currentImg = null;
+  $('.applications__block .img img').on('click', function (e) {
+    e.stopPropagation(); // не даём событию всплыть до .applications__block
 
-      // --- КЛИК ПО КАРТИНКЕ ---
-      $('.applications__block .img img').on('click', function (e) {
-        // если только что был drag — игнорируем этот клик
-        if (wasDragging) {
-          wasDragging = false;
-          return;
-        }
+    // Берем src и alt картинки
+    var imgSrc = $(this).attr('src');
+    var imgAlt = $(this).attr('alt');
 
-        e.stopPropagation();
-        const $this = $(this);
+    // Контейнер для картинки в модалке
+    var modalBody = $('#modal-popup-gallery .modal-body');
 
-        // если уже активна — сброс
-        if ($this.hasClass('active')) {
-          resetImage($this);
-          return;
-        }
+    // Удаляем старую картинку, если есть
+    modalBody.find('img').remove();
 
-        // сбрасываем все другие
-        $('.applications__block .img img').each(function () {
-          resetImage($(this));
-        });
-
-        // активируем текущую
-        const origWidth = $this.width();
-        const origHeight = $this.height();
-
-        $this.addClass('active').data({
-          origWidth,
-          origHeight,
-          translateX: 0,
-          translateY: 0
-        });
-
-        $this.css({
-          width: origWidth * scale,
-          height: origHeight * scale,
-          position: 'absolute',
-          left: '50%',
-          top: '50%',
-          transform: 'translate(-50%, -50%)',
-        });
-      });
-
-      // --- СБРОС КАРТИНКИ ---
-      function resetImage($img) {
-        if (!$img.hasClass('active')) return;
-
-        const origWidth = $img.data('origWidth') || $img.width();
-        const origHeight = $img.data('origHeight') || $img.height();
-
-        $img.removeClass('active dragging').css({
-          width: origWidth,
-          height: origHeight,
-          position: '',
-          left: '',
-          top: '',
-          transform: '',
-        });
-
-        $img.data({ translateX: 0, translateY: 0 });
-      }
-
-      // --- DRAG-ЛОГИКА ---
-      function initImageDrag() {
-        let startX, startY;
-
-        $('.applications__block .img').on('mousedown touchstart', function (e) {
-          const $img = $(this).find('img.active');
-          if (!$img.length) return;
-
-          currentImg = $img;
-          isDragging = true;
-          wasDragging = false;
-          $img.addClass('dragging');
-
-          const clientX = e.type === 'touchstart' ? e.originalEvent.touches[0].clientX : e.clientX;
-          const clientY = e.type === 'touchstart' ? e.originalEvent.touches[0].clientY : e.clientY;
-
-          startX = clientX - ($img.data('translateX') || 0);
-          startY = clientY - ($img.data('translateY') || 0);
-
-          e.preventDefault();
-        });
-
-        $(document).on('mousemove touchmove', function (e) {
-          if (!isDragging || !currentImg) return;
-
-          const clientX = e.type === 'touchmove' ? e.originalEvent.touches[0].clientX : e.clientX;
-          const clientY = e.type === 'touchmove' ? e.originalEvent.touches[0].clientY : e.clientY;
-
-          let translateX = clientX - startX;
-          let translateY = clientY - startY;
-
-          if (Math.abs(translateX) > 5 || Math.abs(translateY) > 5) {
-            wasDragging = true;
-          }
-
-          const $img = currentImg;
-          const $parent = $img.parent();
-
-          const parentWidth = $parent.width();
-          const parentHeight = $parent.height();
-          const imgWidth = $img.width();
-          const imgHeight = $img.height();
-
-          const maxX = Math.max(0, (imgWidth - parentWidth) / 2);
-          const maxY = Math.max(0, (imgHeight - parentHeight) / 2);
-
-          translateX = Math.max(-maxX, Math.min(maxX, translateX));
-          translateY = Math.max(-maxY, Math.min(maxY, translateY));
-
-          $img.css('transform', `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px))`);
-          $img.data({ translateX, translateY });
-        });
-
-        // --- ОТПУСКАНИЕ МЫШИ ---
-        $(document).on('mouseup touchend', function (e) {
-          if (isDragging && currentImg) {
-            $(currentImg).removeClass('dragging');
-          }
-          isDragging = false;
-
-          // 👇 добавляем задержку перед сбросом wasDragging,
-          // чтобы следующий click не сработал раньше времени
-          setTimeout(() => {
-            wasDragging = false;
-          }, 50);
-
-          currentImg = null;
-        });
-
-        // --- КЛИК ВНЕ АКТИВНОЙ КАРТИНКИ ---
-        $(document).on('click', function (e) {
-          // если было перетаскивание — ничего не делаем
-          if (wasDragging || isDragging) return;
-
-          const $target = $(e.target);
-          if (!$target.closest('.applications__block .img img.active').length) {
-            $('.applications__block .img img').each(function () {
-              resetImage($(this));
-            });
-          }
-        });
-      }
-
-      initImageDrag();
+    // Создаём новую
+    var newImg = $('<img>').attr({
+      src: imgSrc,
+      alt: imgAlt
     });
+
+    modalBody.append(newImg);
+
+    // Проверяем: если родитель не открывает модалку через Bootstrap — открываем вручную
+    var $block = $(this).closest('.applications__block');
+    if (!$block.is('[data-bs-toggle="modal"]')) {
+      $('#modal-popup-gallery').modal('show');
+      setTimeout(function() {
+        $('.modal-backdrop').addClass('gallery-backdrop');
+      }, 0);
+    }
+  });
+
+  //  Увеличение картинки START
+    //   $(function () {
+    //     const scale = 1.85;
+    //     let wasDragging = false;
+    //     let isDragging = false;
+    //     let currentImg = null;
+
+    //     // --- КЛИК ПО КАРТИНКЕ ---
+    //     $('.applications__block .img img').on('click', function (e) {
+    //       // если только что был drag — игнорируем этот клик
+    //       if (wasDragging) {
+    //         wasDragging = false;
+    //         return;
+    //       }
+
+    //       e.stopPropagation();
+    //       const $this = $(this);
+
+    //       // если уже активна — сброс
+    //       if ($this.hasClass('active')) {
+    //         resetImage($this);
+    //         return;
+    //       }
+
+    //       // сбрасываем все другие
+    //       $('.applications__block .img img').each(function () {
+    //         resetImage($(this));
+    //       });
+
+    //       // активируем текущую
+    //       const origWidth = $this.width();
+    //       const origHeight = $this.height();
+
+    //       $this.addClass('active').data({
+    //         origWidth,
+    //         origHeight,
+    //         translateX: 0,
+    //         translateY: 0
+    //       });
+
+    //       $this.css({
+    //         width: origWidth * scale,
+    //         height: origHeight * scale,
+    //         position: 'absolute',
+    //         left: '50%',
+    //         top: '50%',
+    //         transform: 'translate(-50%, -50%)',
+    //       });
+    //     });
+
+    //     // --- СБРОС КАРТИНКИ ---
+    //     function resetImage($img) {
+    //       if (!$img.hasClass('active')) return;
+
+    //       const origWidth = $img.data('origWidth') || $img.width();
+    //       const origHeight = $img.data('origHeight') || $img.height();
+
+    //       $img.removeClass('active dragging').css({
+    //         width: origWidth,
+    //         height: origHeight,
+    //         position: '',
+    //         left: '',
+    //         top: '',
+    //         transform: '',
+    //       });
+
+    //       $img.data({ translateX: 0, translateY: 0 });
+    //     }
+
+    //     // --- DRAG-ЛОГИКА ---
+    //     function initImageDrag() {
+    //       let startX, startY;
+
+    //       $('.applications__block .img').on('mousedown touchstart', function (e) {
+    //         const $img = $(this).find('img.active');
+    //         if (!$img.length) return;
+
+    //         currentImg = $img;
+    //         isDragging = true;
+    //         wasDragging = false;
+    //         $img.addClass('dragging');
+
+    //         const clientX = e.type === 'touchstart' ? e.originalEvent.touches[0].clientX : e.clientX;
+    //         const clientY = e.type === 'touchstart' ? e.originalEvent.touches[0].clientY : e.clientY;
+
+    //         startX = clientX - ($img.data('translateX') || 0);
+    //         startY = clientY - ($img.data('translateY') || 0);
+
+    //         e.preventDefault();
+    //       });
+
+    //       $(document).on('mousemove touchmove', function (e) {
+    //         if (!isDragging || !currentImg) return;
+
+    //         const clientX = e.type === 'touchmove' ? e.originalEvent.touches[0].clientX : e.clientX;
+    //         const clientY = e.type === 'touchmove' ? e.originalEvent.touches[0].clientY : e.clientY;
+
+    //         let translateX = clientX - startX;
+    //         let translateY = clientY - startY;
+
+    //         if (Math.abs(translateX) > 5 || Math.abs(translateY) > 5) {
+    //           wasDragging = true;
+    //         }
+
+    //         const $img = currentImg;
+    //         const $parent = $img.parent();
+
+    //         const parentWidth = $parent.width();
+    //         const parentHeight = $parent.height();
+    //         const imgWidth = $img.width();
+    //         const imgHeight = $img.height();
+
+    //         const maxX = Math.max(0, (imgWidth - parentWidth) / 2);
+    //         const maxY = Math.max(0, (imgHeight - parentHeight) / 2);
+
+    //         translateX = Math.max(-maxX, Math.min(maxX, translateX));
+    //         translateY = Math.max(-maxY, Math.min(maxY, translateY));
+
+    //         $img.css('transform', `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px))`);
+    //         $img.data({ translateX, translateY });
+    //       });
+
+    //       // --- ОТПУСКАНИЕ МЫШИ ---
+    //       $(document).on('mouseup touchend', function (e) {
+    //         if (isDragging && currentImg) {
+    //           $(currentImg).removeClass('dragging');
+    //         }
+    //         isDragging = false;
+
+    //         // 👇 добавляем задержку перед сбросом wasDragging,
+    //         // чтобы следующий click не сработал раньше времени
+    //         setTimeout(() => {
+    //           wasDragging = false;
+    //         }, 50);
+
+    //         currentImg = null;
+    //       });
+
+    //       // --- КЛИК ВНЕ АКТИВНОЙ КАРТИНКИ ---
+    //       $(document).on('click', function (e) {
+    //         // если было перетаскивание — ничего не делаем
+    //         if (wasDragging || isDragging) return;
+
+    //         const $target = $(e.target);
+    //         if (!$target.closest('.applications__block .img img.active').length) {
+    //           $('.applications__block .img img').each(function () {
+    //             resetImage($(this));
+    //           });
+    //         }
+    //       });
+    //     }
+
+    //     initImageDrag();
+    //   });
   //  Увеличение картинки END
 
   // Голосование START
