@@ -1,5 +1,6 @@
 $(document).ready(function(){
 
+  // POPUP
   $('.applications__block .img img').on('click', function (e) {
     e.stopPropagation(); // не даём событию всплыть до .applications__block
 

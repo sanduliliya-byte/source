@@ -1577,6 +1577,7 @@ textarea.form-control.small {
   width: 2rem;
   height: 2rem;
   background: url('../img/svg/close-2-w.svg') no-repeat 50%/contain;
+  opacity: 1;
 }
 
 .modal-gallery .modal-body { padding: 0; }

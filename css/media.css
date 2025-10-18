@@ -910,9 +910,7 @@
   .modal .form {
     width: 100%;
   }
-  .modal .form-wrap .form-group {
-    width: 100%;
-  }
+  .modal .form-wrap .form-group { width: 100%; }
   .modal .form .btns { margin-top: 1.875rem; width: 100%; }
 
   .modal-gallery .modal-dialog { max-width: 90vw; }
