@@ -1562,13 +1562,15 @@ textarea.form-control.small {
 
 .modal-gallery { background: rgba(0, 0, 0, 0) !important; }
 
-.modal-gallery .modal-dialog { max-width: 60vw; }
+.modal-gallery .modal-dialog { max-width: 60vw; height: calc(100% - var(--bs-modal-margin) * 2); }
 
 .modal-gallery .modal-content {
+  height: 100%;
   background: rgba(0, 0, 0, 0);
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  pointer-events: none;
 }
 
 .modal-gallery .modal-close {
@@ -1578,17 +1580,26 @@ textarea.form-control.small {
   height: 2rem;
   background: url('../img/svg/close-2-w.svg') no-repeat 50%/contain;
   opacity: 1;
+  pointer-events: auto;
 }
 
-.modal-gallery .modal-body { padding: 0; }
+.modal-gallery .modal-body {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  height: 100%;
+}
 
 .modal-gallery img {
   display: block;
-  width: 100%;
-  height: auto;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
   max-height: 90vh;
   max-height: 90svh;
   object-fit: contain;
+  pointer-events: auto;
 }
 
 .page-404 {
