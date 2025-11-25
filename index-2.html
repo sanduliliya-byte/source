@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>000</title>
+
+    <link href="css/app/bootstrap.min.css" rel="stylesheet">
+    <link href="css/app/jquery.scrollbar.css" rel="stylesheet">
+    <link href="css/app/select2.min.css" rel="stylesheet">
+    <link href="css/app/swiper.css" rel="stylesheet">
+    <link href="css/fonts.css" rel="stylesheet">
+    <link href="css/global.css?v=0" rel="stylesheet">
+    <link href="css/style.css?v=0" rel="stylesheet">
+    <link href="css/media.css?v=0" rel="stylesheet">
+</head>
+<body>
+
+<header class="header--white">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg">
+            <a class="navbar-logo" href=""><img src="img/svg/logo-color-2.svg" alt="" width="100"></a>
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <div class="navbar-inner">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="#steps">Этапы конкурса</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#nominations">Номинации</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#jury">Жюри</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Правила</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#faq">Вопрос-ответ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="profile">
+                <a class="profile-btn dropdown-toggle desk" href="#" role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false"></a>
+                <a class="profile-btn mob" href="#"></a>
+                <ul class="profile-menu dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                    <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modal-popup-form-02">Профиль</a></li>
+                    <li><a class="dropdown-item" href="#">Мои заявки</a></li>
+                    <li><a class="dropdown-item" href="#">Подать заявку на участие</a></li>
+                    <li><a class="dropdown-item" href="#">Общий рейтинг</a></li>
+                    <li><a class="dropdown-item" href="#">Выйти</a></li>
+                </ul>
+            </div>
+            <div class="profile-menu__mobile">
+                <div class="inner">
+                    <a class="btn btn-purple" href="">Подать заявку</a>
+                    <ul>
+                        <li><a href="">Профиль</a></li>
+                        <li><a href="">Мои заявки</a></li>
+                        <li><a href="">Общий рейтинг</a></li>
+                    </ul>
+                    <a class="exit" href="">Выйти</a>
+                </div>
+            </div>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="switch navigation"><i></i><i></i><i></i></button>
+        </nav>
+    </div>
+</header>
+
+<main class="main-index">
+    <section class="section--dark kv">
+        <div class="kv__gradients">
+            <i></i>
+        </div>
+        <div class="kv__circles">
+            <img class="kv__animation--back" src="img/kv-animation-back-x2.png" alt="">
+            <img class="kv__title" src="img/svg/kv-title.svg" alt="">
+            <img class="kv__animation--front" src="img/kv-animation-front-x2.png" alt="">
+        </div>
+        <a class="btn btn-white" href="">Подать заявку на участие</a>
+    </section>
+    <section class="nominations nominations--short" id="nominations">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="nominations__title">
+                        <h2>Победители премии</h2>
+                        <p><span>категории</span></p>
+                    </div>
+                    <div class="nav-tabs__selector nav-tabs__selector--up mob">
+                        <a class="nav-tabs__selector--btn" href="">A.1 Мебель для жизни</a>
+                        <ul class="nav-tabs__selector--list">
+                            <li data-tab="win_tab1-tab" class="active">A.1 Мебель для жизни</li>
+                            <li data-tab="win_tab2-tab">A.2 Мебель для себя</li>
+                            <li data-tab="win_tab3-tab">A.3 Мебель для него</li>
+                            <li data-tab="win_tab4-tab">A.4 Мебель для нее</li>
+                            <li data-tab="win_tab5-tab">A.5 Мебель для детей</li>
+                            <li data-tab="win_tab6-tab">A.6 Мебель для жизни</li>
+                        </ul>
+                    </div>
+                    <ul class="nav nav-tabs" id="nominationsTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="win_tab1-tab" data-bs-toggle="tab" data-bs-target="#win_tab1" type="button" role="tab" aria-controls="win_tab1" aria-selected="true">A.1</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="win_tab2-tab" data-bs-toggle="tab" data-bs-target="#win_tab2" type="button" role="tab" aria-controls="win_tab2" aria-selected="false">A.2</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="win_tab3-tab" data-bs-toggle="tab" data-bs-target="#win_tab3" type="button" role="tab" aria-controls="win_tab3" aria-selected="false">A.3</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="win_tab4-tab" data-bs-toggle="tab" data-bs-target="#win_tab4" type="button" role="tab" aria-controls="win_tab4" aria-selected="false">A.4</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="win_tab5-tab" data-bs-toggle="tab" data-bs-target="#win_tab5" type="button" role="tab" aria-controls="win_tab5" aria-selected="false">A.5</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="win_tab6-tab" data-bs-toggle="tab" data-bs-target="#win_tab6" type="button" role="tab" aria-controls="win_tab6" aria-selected="false">A.6</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="nominationsTabsContent">
+                        <div class="tab-pane fade show active tab--blue" id="win_tab1" role="tabpanel" aria-labelledby="win_tab1-tab">
+                            <div class="applications__list">
+                                <div class="applications__block moderate">
+                                    <div class="img"><img src="img/temp/01.jpg" alt=""></div>
+                                    <div class="text">
+                                        <h4>Номинация: А1.1 Диваны</h4>
+                                        <p>Компания: Хочу кровать Изделие: Угловой диван-кровать 343 Ценовая категория: до 30 тыс. руб.</p>
+                                    </div>
+                                </div>
+                                <div class="applications__block false">
+                                    <div class="img"><img src="img/temp/06.jpg" alt=""></div>
+                                    <div class="text">
+                                        <h4>Номинация: А1.1 Диваны</h4>
+                                    </div>
+                                </div>
+                                <div class="applications__block false">
+                                    <div class="img"><img src="img/temp/03.jpg" alt=""></div>
+                                    <div class="text">
+                                        <h4>Номинация: А1.1 Диваны</h4>
+                                    </div>
+                                </div>
+                                <div class="applications__block true">
+                                    <div class="img"><img src="img/temp/04.jpg" alt=""></div>
+                                    <div class="text">
+                                        <h4>Номинация: А1.1 Диваны</h4>
+                                    </div>
+                                </div>
+                                <div class="applications__block chernovik">
+                                    <div class="img"><img src="img/temp/04.jpg" alt=""></div>
+                                    <div class="text">
+                                        <h4>Номинация: А1.1 Диваны</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="win_tab2" role="tabpanel" aria-labelledby="win_tab2-tab"></div>
+                        <div class="tab-pane fade" id="win_tab3" role="tabpanel" aria-labelledby="win_tab3-tab"></div>
+                        <div class="tab-pane fade" id="win_tab4" role="tabpanel" aria-labelledby="win_tab4-tab"></div>
+                        <div class="tab-pane fade" id="win_tab5" role="tabpanel" aria-labelledby="win_tab5-tab"></div>
+                        <div class="tab-pane fade" id="win_tab6" role="tabpanel" aria-labelledby="win_tab6-tab"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="premii-text">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 offset-lg-1">
+                    <h2>Народное голосование за работы,<br> попавшие в шорт-лист премии</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <p>Главная цель премии — помочь покупателям находить и выбирать<br> качественную мебель отечественных производителей, а производителям —<br> делать лучшую мебель, получить признание и престиж</p>
+                    <a class="btn btn-purple" href="">Голосовать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="nominations nominations--short" id="nominations">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="nominations__title">
+                        <h2>Шорт-лист премии<br> «Авито. Мебель года»</h2>
+                        <p><span>категории</span></p>
+                    </div>
+                    <div class="nav-tabs__selector nav-tabs__selector--up mob">
+                        <a class="nav-tabs__selector--btn" href="">A.1 Мебель для жизни</a>
+                        <ul class="nav-tabs__selector--list">
+                            <li data-tab="tab1-tab" class="active">A.1 Мебель для жизни</li>
+                            <li data-tab="tab2-tab">A.2 Мебель для себя</li>
+                            <li data-tab="tab3-tab">A.3 Мебель для него</li>
+                            <li data-tab="tab4-tab">A.4 Мебель для нее</li>
+                            <li data-tab="tab5-tab">A.5 Мебель для детей</li>
+                            <li data-tab="tab6-tab">A.6 Мебель для жизни</li>
+                        </ul>
+                    </div>
+                    <ul class="nav nav-tabs" id="nominationsTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-controls="tab1" aria-selected="true">A.1</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-controls="tab2" aria-selected="false">A.2</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3" type="button" role="tab" aria-controls="tab3" aria-selected="false">A.3</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab4-tab" data-bs-toggle="tab" data-bs-target="#tab4" type="button" role="tab" aria-controls="tab4" aria-selected="false">A.4</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab5-tab" data-bs-toggle="tab" data-bs-target="#tab5" type="button" role="tab" aria-controls="tab5" aria-selected="false">A.5</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab6-tab" data-bs-toggle="tab" data-bs-target="#tab6" type="button" role="tab" aria-controls="tab6" aria-selected="false">A.6</button>
+                            <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="nominationsTabsContent">
+                        <div class="tab-pane fade show active tab--blue" id="tab1" role="tabpanel" aria-labelledby="tab1-tab">
+                            <ul class="nav nav-tabs" id="nominationsTabs_inn-1" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="tab_inn-1-tab" data-bs-toggle="tab" data-bs-target="#tab_inn-1" type="button" role="tab_inn" aria-controls="tab_inn-1" aria-selected="true">A.11 <small>Кроватки</small></button>
+                                    <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="tab_inn-2-tab" data-bs-toggle="tab" data-bs-target="#tab_inn-2" type="button" role="tab_inn" aria-controls="tab_inn-2" aria-selected="false">A.12 <small>Столы и стульчики</small></button>
+                                    <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="tab_inn-3-tab" data-bs-toggle="tab" data-bs-target="#tab_inn-3" type="button" role="tab_inn" aria-controls="tab_inn-3" aria-selected="false">A.13 <small>Шкафы, стеллажи и системы хранения...</small></button>
+                                    <div class="hint"><p>Lorem ipsum dolor sit.</p></div>
+                                </li>
+                            </ul>
+                            <div class="nav-tabs__selector nav-tabs__selector--down mob">
+                                <a class="nav-tabs__selector--btn" href="">A.11</a>
+                                <ul class="nav-tabs__selector--list">
+                                    <li data-tab="tab_inn-1" class="active">A.11</li>
+                                    <li data-tab="tab_inn-2">A.12</li>
+                                    <li data-tab="tab_inn-3">A.13</li>
+                                </ul>
+                            </div>
+                            <div class="tab-content" id="nominationsTabsContent_inn-1">
+                                <div class="tab-pane fade show active tab--blue" id="tab_inn-1" role="tabpanel" aria-labelledby="tab_inn-wrap-1-tab">
+                                    <div class="nominations__title"><h2 >Диваны</h2></div>
+                                    <div class="applications__list">
+                                        <div class="applications__block moderate">
+                                            <div class="img"><img src="img/temp/01.jpg" alt=""></div>
+                                            <div class="text">
+                                                <h4>Номинация: А1.1 Диваны</h4>
+                                            </div>
+                                        </div>
+                                        <div class="applications__block false">
+                                            <div class="img"><img src="img/temp/06.jpg" alt=""></div>
+                                            <div class="text">
+                                                <h4>Номинация: А1.1 Диваны</h4>
+                                            </div>
+                                        </div>
+                                        <div class="applications__block false">
+                                            <div class="img"><img src="img/temp/03.jpg" alt=""></div>
+                                            <div class="text">
+                                                <h4>Номинация: А1.1 Диваны</h4>
+                                            </div>
+                                        </div>
+                                        <div class="applications__block true">
+                                            <div class="img"><img src="img/temp/04.jpg" alt=""></div>
+                                            <div class="text">
+                                                <h4>Номинация: А1.1 Диваны</h4>
+                                            </div>
+                                        </div>
+                                        <div class="applications__block chernovik">
+                                            <div class="img"><img src="img/temp/04.jpg" alt=""></div>
+                                            <div class="text">
+                                                <h4>Номинация: А1.1 Диваны</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade tab--blue" id="tab_inn-2" role="tabpanel" aria-labelledby="tab_inn-wrap-2-tab">
+                                    <div class="nominations__block">
+                                        <i class="nominations__block--bg"></i>
+                                        <div class="nominations__block--head">
+                                            <h4 class="desk">Lorem ipsum dolor sit amet consectetur adipisicing elit. Est impedit animi sed ipsa, quos ratione officia doloribus similique adipisci expedita totam minus cupiditate quae placeat porro consequatur. Nesciunt, enim, nulla!</h4>
+                                            <p>В данной категории особое внимание уделяется функциональности и эргономичности предметов мебели, мастерству их исполнения, дизайн-решениям, работе с материалами и особенностям производства</p>
+                                        </div>
+                                        <div class="nominations__block--body">
+                                            <h4>Номинации:</h4>
+                                            <div class="wrap">
+                                                <ul>
+                                                    <li>А1.1 Диваны</li>
+                                                    <li>А1.2 Кровати</li>
+                                                </ul>
+                                                <ul>
+                                                    <li>А1.3 Детские кровати</li>
+                                                    <li>А1.4 Кресла</li>
+                                                    <li>А1.5 Пуфы и банкетки</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <p class="nominations__block--number">A1</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab2" role="tabpanel" aria-labelledby="tab2-tab"></div>
+                        <div class="tab-pane fade" id="tab3" role="tabpanel" aria-labelledby="tab3-tab"></div>
+                        <div class="tab-pane fade" id="tab4" role="tabpanel" aria-labelledby="tab4-tab"></div>
+                        <div class="tab-pane fade" id="tab5" role="tabpanel" aria-labelledby="tab5-tab"></div>
+                        <div class="tab-pane fade" id="tab6" role="tabpanel" aria-labelledby="tab6-tab"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="steps" id="steps">
+        <div class="steps-cirle cirle--green">
+            <img class="desk" src="img/step-circle-green.png" alt="">
+            <img class="mob" src="img/step-circle-green-mob.png" alt="">
+        </div>
+        <div class="steps-cirle cirle--purple">
+            <img class="desk" src="img/step-circle-purple.png" alt="">
+            <img class="mob" src="img/step-circle-purple-mob.png" alt="">
+        </div>
+        <div class="container">
+            <div class="steps__title">
+                <p><span>этапы конкурса</span></p>
+                <h2>Участие в премии бесплатное</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="steps__block">
+                        <img src="img/step-1.png" alt="">
+                        <h3>Прием заявок</h3>
+                        <p class="c-grey">16 мая – 15 сентября 2025</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="steps__block">
+                        <img src="img/step-2.png" alt="">
+                        <h3>Онлайн - голосование</h3>
+                        <p class="c-grey">18 октября 2025</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="steps__block">
+                        <img src="img/step-3.png" alt="">
+                        <h3>Шорт-лист</h3>
+                        <p class="c-grey">16 сентября – 14 октября 2025</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="steps__block">
+                        <img src="img/step-4.png" alt="">
+                        <h3>Народное голосование</h3>
+                        <p class="c-grey">18 октября – 18 ноября 2025 </p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="steps__block">
+                        <img src="img/step-5.png" alt="">
+                        <h3>Церемония награждения</h3>
+                        <p class="c-grey">ноябрь 2025, Москва</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="steps__block steps__block--last">
+                        <h3>Приём заявок открыт</h3>
+                        <a class="btn btn-purple" href="">Участвовать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="jury" id="jury">
+        <div class="container">
+            <div class="row-">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="jury__head">
+                        <h2>Жюри премии</h2>
+                        <div class="jury__controls">
+                            <i class="swipe-arrow swipe-prev"></i>
+                            <i class="swipe-arrow swipe-next"></i>
+                        </div>
+                    </div>
+                    <div class="jury__slider">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="img/jury/01.webp" alt="">
+                                <h4>Андрей Волков</h4>
+                                <p>Плетение вежливое. Угрожающие в счастию мартены Рлксм сгоняют кастрацию двухместного, уменьшенного диета Рлксм, добирая поваляются к полпорции стреляного умудрена привитии. Дарование светло-серое. Смышлены и староваты в изничтожены ЦК КПСС свяжется от конструкций</p>
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="img/jury/02.webp" alt="">
+                                <h4>Оксана Кашенко</h4>
+                                <p>Рлксм сгоняют кастрацию двухместного, уменьшенного диета Рлксм, добирая поваляются к полпорции стреляного умудрена привитии. Дарование светло-серое. Смышлены и староваты в изничтожены ЦК КПСС свяжется от конструкций</p>
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="img/jury/03.webp" alt="">
+                                <h4>Геннадий носков</h4>
+                                <p>Сгоняют кастрацию двухместного, уменьшенного диета Рлксм, добирая поваляются к полпорции стреляного умудрена привитии. Дарование светло-серое. Смышлены и староваты в изничтожены ЦК КПСС свяжется от конструкций</p>
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="img/jury/04.webp" alt="">
+                                <h4>Алексей Баранов</h4>
+                                <p>Дизайн-стратег, член Союза Дизайнеров России, преподаватель Визуальных коммуникаций.<br>С&nbsp;2015 года&nbsp;— арт-директор ЦПКиО им.&nbsp;Горького. Сейчас возглавляет креативную команду парка. С&nbsp;2017 года&nbsp;— креативный директор компании&nbsp;DK Project, реализующей проекты контрактных интерьеров для бизнеса.<br>Член и&nbsp;спикер Союза Дизайнеров России, а&nbsp;также член Общественного совета при Минпромторге&nbsp;Р&nbsp;Ф.</p>
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="img/jury/05.webp" alt="">
+                                <h4>Екатерина Нечаева</h4>
+                                <p>Соосновательница BHD STUDIO и галереи ART & BRUT. Куратор и дизайнер. Преподаватель школы дизайна «Детали». Проекты студии неоднократно отмечались ведущими интерьерными изданиями. В 2024 году бюро получило премию дизайна и архитектуры Design. now 2023/2024 от Interior+Design.</p>
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="img/jury/06.webp" alt="">
+                                <h4>Андрей Самонаев</h4>
+                                <p>Основатель и руководитель группы компаний DK Project, руководитель интерьерного бюро «Сретенка», автор и идейный вдохновитель проектов по развитию предметного дизайна (фестивали, креативные кластеры, мероприятия в сфере дизайна).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="row-">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="faq__title">
+                        <p><span>FAQ</span></p>
+                        <h2>Ответы на вопросы</h2>
+                    </div>
+                    <div class="faq__list">
+                        <div class="faq__block">
+                            <p class="faq__btn">Кто может участвовать в конкурсе? <i class="faq__ico"></i></p>
+                            <div class="faq__collapse">
+                                <p><a href="">Lorem ipsum dolor</a> sit amet consectetur, adipisicing elit. Voluptate rem eligendi fugiat eveniet inventore ipsa voluptas consectetur ea nostrum, consequuntur, similique earum fuga, quas? Ipsum, necessitatibus, ducimus? Blanditiis, officiis aliquid doloribus unde illum consequuntur quasi quod nihil, vitae, sapiente porro laboriosam aliquam eos consequatur id quisquam reiciendis perferendis, repudiandae? Ipsam!</p>
+                            </div>
+                        </div>
+                        <div class="faq__block">
+                            <p class="faq__btn">Lorem ipsum dolor sit amet. <i class="faq__ico"></i></p>
+                            <div class="faq__collapse">
+                                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate rem eligendi fugiat eveniet inventore ipsa voluptas consectetur ea nostrum, consequuntur, similique earum fuga, quas? Ipsum, necessitatibus, ducimus? Blanditiis, officiis aliquid doloribus unde illum consequuntur quasi quod nihil, vitae, sapiente porro laboriosam aliquam eos consequatur id quisquam reiciendis perferendis, repudiandae? Ipsam!</p>
+                            </div>
+                        </div>
+                        <div class="faq__block">
+                            <p class="faq__btn">Lorem ipsum dolor sit amet. <i class="faq__ico"></i></p>
+                            <div class="faq__collapse">
+                                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate rem eligendi fugiat eveniet inventore ipsa voluptas consectetur ea nostrum, consequuntur, similique earum fuga, quas? Ipsum, necessitatibus, ducimus? Blanditiis, officiis aliquid doloribus unde illum consequuntur quasi quod nihil, vitae, sapiente porro laboriosam aliquam eos consequatur id quisquam reiciendis perferendis, repudiandae? Ipsam!</p>
+                            </div>
+                        </div>
+                        <div class="faq__block">
+                            <p class="faq__btn">Lorem ipsum dolor sit amet. <i class="faq__ico"></i></p>
+                            <div class="faq__collapse">
+                                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate rem eligendi fugiat eveniet inventore ipsa voluptas consectetur ea nostrum, consequuntur, similique earum fuga, quas? Ipsum, necessitatibus, ducimus? Blanditiis, officiis aliquid doloribus unde illum consequuntur quasi quod nihil, vitae, sapiente porro laboriosam aliquam eos consequatur id quisquam reiciendis perferendis, repudiandae? Ipsam!</p>
+                            </div>
+                        </div>
+                        <div class="faq__block">
+                            <p class="faq__btn">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum perspiciatis nostrum dolorum ullam! Nihil a quibusdam doloremque dolor, repellendus omnis. Architecto eius iusto sint eveniet quaerat nostrum, ipsam eaque earum distinctio, temporibus! Sequi quam ex voluptatem libero, quasi odit molestias corrupti perferendis. Vel hic at, numquam nesciunt veritatis minima tenetur. <i class="faq__ico"></i></p>
+                            <div class="faq__collapse">
+                                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate rem eligendi fugiat eveniet inventore ipsa voluptas consectetur ea nostrum, consequuntur, similique earum fuga, quas? Ipsum, necessitatibus, ducimus? Blanditiis, officiis aliquid doloribus unde illum consequuntur quasi quod nihil, vitae, sapiente porro laboriosam aliquam eos consequatur id quisquam reiciendis perferendis, repudiandae? Ipsam!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="footer__left">
+                    <a class="footer__logo" href=""><img src="img/svg/logo-color.svg" alt=""></a>
+                    <div class="footer__right mob">
+                        <h4>Контакты</h4>
+                        <a href="">award@avitomebelgoda.ru</a>
+                        <p>125196, г. Москва, ул. Лесная, д.7, эт. 15</p>
+                    </div>
+                    <ul class="footer__social">
+                        <li><a href=""><img src="img/svg/soc-tg.svg" alt=""></a></li>
+                        <li><a href=""><img src="img/svg/soc-vk.svg" alt=""></a></li>
+                        <li><a href=""><img src="img/svg/soc-yt.svg" alt=""></a></li>
+                    </ul>
+                    <ul class="footer__menu">
+                        <li><a href="">Политика обработки персональных данных</a></li>
+                        <li><a href="">Правила информирования</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 desk">
+                <div class="footer__right">
+                    <h4>Контакты</h4>
+                    <a href="">award@avitomebelgoda.ru</a>
+                    <p>125196, г. Москва, ул. Лесная, д.7, эт. 15</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="modal fade" id="modal-popup-form-02" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+            <div class="modal-body">
+                <h3 class="modal__title">Регистрацияы</h3>
+                <p class="modal__title-2">для участия в Народном голосовании</p>
+                <p class="modal__text">На указанную почту придет письмо с данными для авторизации на сайте</p>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Почта*</label>
+                        <input class="form-control" type="text" placeholder="email@mail.ru">
+                    </div>
+                    <div class="form-checkbox">
+                        <label><input class="hidden" type="checkbox"><i></i><p>Я даю Cогласие на обработку персональных данных</p></label>
+                    </div>
+                    <div class="btns">
+                        <a class="btn btn-purple btn-full" href="">Отправить</a>
+                    </div>
+                    <div class="form-foot">
+                        <p>Уже зарегистрированы? <a href="">Войти тут</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-gallery" id="modal-popup-gallery" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.3/dist/lenis.min.js"></script>
+<script src="js/app/bootstrap.bundle.min.js"></script>
+<script src="js/app/jquery.scrollbar.min.js"></script>
+<script src="js/app/mobile-detect.min.js"></script>
+<script src="js/app/select2.full.min.js"></script>
+<script src="js/app/swiper.js"></script>
+<script src="js/main.js?v=1"></script>
+
+</body>
+</html>

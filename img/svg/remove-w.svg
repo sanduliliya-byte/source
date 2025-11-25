@@ -1,0 +1,9 @@
+<svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_4155_6066" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="10">
+<rect width="10" height="10" fill="#fff"/>
+</mask>
+<g mask="url(#mask0_4155_6066)">
+<rect y="1.99658" width="2.77057" height="11.3593" rx="0.461762" transform="rotate(-45 0 1.99658)" fill="#fff"/>
+<rect x="8.04102" width="2.77057" height="11.3593" rx="0.461762" transform="rotate(45 8.04102 0)" fill="#fff"/>
+</g>
+</svg>

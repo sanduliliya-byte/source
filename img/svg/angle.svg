@@ -1,0 +1,10 @@
+<svg width="27" height="17" viewBox="0 0 27 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Основной белый треугольник -->
+  <path d="M13.5 17L0.0761719 0.5H26.9238L13.5 17Z" fill="white"/>
+
+  <!-- Левая граница (наклонная) -->
+  <path d="M0.076 0.5L13.5 17" stroke="black" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Правая граница (наклонная) -->
+  <path d="M26.924 0.5L13.5 17" stroke="black" stroke-opacity="0.1" stroke-width="1"/>
+</svg>
