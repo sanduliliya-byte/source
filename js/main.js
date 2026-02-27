@@ -1,302 +1,4 @@
 $(document).ready(function(){
-
-  // POPUP
-  $('.applications__block .img img').on('click', function (e) {
-    e.stopPropagation(); // не даём событию всплыть до .applications__block
-
-    // Берем src и alt картинки
-    var imgSrc = $(this).attr('src');
-    var imgAlt = $(this).attr('alt');
-
-    // Контейнер для картинки в модалке
-    var modalBody = $('#modal-popup-gallery .modal-body');
-
-    // Удаляем старую картинку, если есть
-    modalBody.find('img').remove();
-
-    // Создаём новую
-    var newImg = $('<img>').attr({
-      src: imgSrc,
-      alt: imgAlt
-    });
-
-    modalBody.append(newImg);
-
-    // Проверяем: если родитель не открывает модалку через Bootstrap — открываем вручную
-    var $block = $(this).closest('.applications__block');
-    if (!$block.is('[data-bs-toggle="modal"]')) {
-      $('#modal-popup-gallery').modal('show');
-      setTimeout(function() {
-        $('.modal-backdrop').addClass('gallery-backdrop');
-      }, 0);
-    }
-  });
-
-  //  Увеличение картинки START
-    //   $(function () {
-    //     const scale = 1.85;
-    //     let wasDragging = false;
-    //     let isDragging = false;
-    //     let currentImg = null;
-
-    //     // --- КЛИК ПО КАРТИНКЕ ---
-    //     $('.applications__block .img img').on('click', function (e) {
-    //       // если только что был drag — игнорируем этот клик
-    //       if (wasDragging) {
-    //         wasDragging = false;
-    //         return;
-    //       }
-
-    //       e.stopPropagation();
-    //       const $this = $(this);
-
-    //       // если уже активна — сброс
-    //       if ($this.hasClass('active')) {
-    //         resetImage($this);
-    //         return;
-    //       }
-
-    //       // сбрасываем все другие
-    //       $('.applications__block .img img').each(function () {
-    //         resetImage($(this));
-    //       });
-
-    //       // активируем текущую
-    //       const origWidth = $this.width();
-    //       const origHeight = $this.height();
-
-    //       $this.addClass('active').data({
-    //         origWidth,
-    //         origHeight,
-    //         translateX: 0,
-    //         translateY: 0
-    //       });
-
-    //       $this.css({
-    //         width: origWidth * scale,
-    //         height: origHeight * scale,
-    //         position: 'absolute',
-    //         left: '50%',
-    //         top: '50%',
-    //         transform: 'translate(-50%, -50%)',
-    //       });
-    //     });
-
-    //     // --- СБРОС КАРТИНКИ ---
-    //     function resetImage($img) {
-    //       if (!$img.hasClass('active')) return;
-
-    //       const origWidth = $img.data('origWidth') || $img.width();
-    //       const origHeight = $img.data('origHeight') || $img.height();
-
-    //       $img.removeClass('active dragging').css({
-    //         width: origWidth,
-    //         height: origHeight,
-    //         position: '',
-    //         left: '',
-    //         top: '',
-    //         transform: '',
-    //       });
-
-    //       $img.data({ translateX: 0, translateY: 0 });
-    //     }
-
-    //     // --- DRAG-ЛОГИКА ---
-    //     function initImageDrag() {
-    //       let startX, startY;
-
-    //       $('.applications__block .img').on('mousedown touchstart', function (e) {
-    //         const $img = $(this).find('img.active');
-    //         if (!$img.length) return;
-
-    //         currentImg = $img;
-    //         isDragging = true;
-    //         wasDragging = false;
-    //         $img.addClass('dragging');
-
-    //         const clientX = e.type === 'touchstart' ? e.originalEvent.touches[0].clientX : e.clientX;
-    //         const clientY = e.type === 'touchstart' ? e.originalEvent.touches[0].clientY : e.clientY;
-
-    //         startX = clientX - ($img.data('translateX') || 0);
-    //         startY = clientY - ($img.data('translateY') || 0);
-
-    //         e.preventDefault();
-    //       });
-
-    //       $(document).on('mousemove touchmove', function (e) {
-    //         if (!isDragging || !currentImg) return;
-
-    //         const clientX = e.type === 'touchmove' ? e.originalEvent.touches[0].clientX : e.clientX;
-    //         const clientY = e.type === 'touchmove' ? e.originalEvent.touches[0].clientY : e.clientY;
-
-    //         let translateX = clientX - startX;
-    //         let translateY = clientY - startY;
-
-    //         if (Math.abs(translateX) > 5 || Math.abs(translateY) > 5) {
-    //           wasDragging = true;
-    //         }
-
-    //         const $img = currentImg;
-    //         const $parent = $img.parent();
-
-    //         const parentWidth = $parent.width();
-    //         const parentHeight = $parent.height();
-    //         const imgWidth = $img.width();
-    //         const imgHeight = $img.height();
-
-    //         const maxX = Math.max(0, (imgWidth - parentWidth) / 2);
-    //         const maxY = Math.max(0, (imgHeight - parentHeight) / 2);
-
-    //         translateX = Math.max(-maxX, Math.min(maxX, translateX));
-    //         translateY = Math.max(-maxY, Math.min(maxY, translateY));
-
-    //         $img.css('transform', `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px))`);
-    //         $img.data({ translateX, translateY });
-    //       });
-
-    //       // --- ОТПУСКАНИЕ МЫШИ ---
-    //       $(document).on('mouseup touchend', function (e) {
-    //         if (isDragging && currentImg) {
-    //           $(currentImg).removeClass('dragging');
-    //         }
-    //         isDragging = false;
-
-    //         // 👇 добавляем задержку перед сбросом wasDragging,
-    //         // чтобы следующий click не сработал раньше времени
-    //         setTimeout(() => {
-    //           wasDragging = false;
-    //         }, 50);
-
-    //         currentImg = null;
-    //       });
-
-    //       // --- КЛИК ВНЕ АКТИВНОЙ КАРТИНКИ ---
-    //       $(document).on('click', function (e) {
-    //         // если было перетаскивание — ничего не делаем
-    //         if (wasDragging || isDragging) return;
-
-    //         const $target = $(e.target);
-    //         if (!$target.closest('.applications__block .img img.active').length) {
-    //           $('.applications__block .img img').each(function () {
-    //             resetImage($(this));
-    //           });
-    //         }
-    //       });
-    //     }
-
-    //     initImageDrag();
-    //   });
-  //  Увеличение картинки END
-
-  // Голосование START
-    let currentSlide = 1;
-    const totalSlides = 4;
-    let votingHistory = [];
-
-    // Обработчик клика на кнопку "Голосовать"
-    $('.modal-vote__start .btn-purple').on('click', function(e) {
-        e.preventDefault();
-        $('.modal-vote__start').hide();
-        $('.modal-vote__current').show();
-        updateProgress();
-
-        setTimeout(function() {
-            $('.modal-vote').scrollTop(0);
-        }, 10);
-    });
-
-    // Функция обновления прогрессбара
-    function updateProgress() {
-        const percentage = (currentSlide / totalSlides) * 100;
-        $('.modal-vote__progress .modal__text').text(currentSlide + ' из ' + totalSlides);
-        $('.modal-vote__progress-bar i').css('width', percentage + '%');
-    }
-
-    // Функция переключения слайда
-    function nextSlide() {
-        // Убираем классы голосования с контейнера
-        $('.modal-vote__img')
-            .removeClass('modal-vote--skip modal-vote--superlike modal-vote--like');
-
-        $('.modal-vote__img .img.next').removeClass('clicked');
-
-        if (currentSlide > totalSlides) {
-            // Если это последний слайд, показываем завершающий экран
-            $('.modal-vote__current').hide();
-            $('.modal-vote__end').show();
-        } else {
-            // Переключаем активный слайд
-            const $currentActive = $('.modal-vote__img .img.active');
-            const $currentNext = $('.modal-vote__img .img.next');
-            const $nextImg = $currentActive.next('.img');
-
-            // Убираем классы у текущих элементов
-            $currentActive.removeClass('active');
-            $currentNext.removeClass('next');
-
-            if ($nextImg.length) {
-                // Устанавливаем новый активный слайд
-                $nextImg.addClass('active');
-
-                // Устанавливаем следующий слайд (если существует)
-                const $newNext = $nextImg.next('.img');
-                if ($newNext.length) {
-                    $newNext.addClass('next');
-                }
-            }
-        }
-    }
-
-    // Функция обработки голоса
-    function handleVote(voteType) {
-      // Записываем результат голосования
-      votingHistory.push({
-          slide: currentSlide,
-          vote: voteType
-      });
-
-      // Добавляем класс к контейнеру с изображениями
-      $('.modal-vote__img')
-          .removeClass('modal-vote--skip modal-vote--superlike modal-vote--like')
-          .addClass('modal-vote--' + voteType);
-
-      // Сразу обновляем прогресс (увеличиваем текущий слайд)
-      currentSlide++;
-      updateProgress();
-
-      // Через небольшую задержку переходим к следующему слайду
-      setTimeout(nextSlide, 1000);
-    }
-
-    // Обработчики кликов на кнопки голосования
-    $('.modal-vote__btn-skip').on('click', function() {
-      $('.modal-vote__img .img.next').addClass('clicked')
-        handleVote('skip');
-        $(this).addClass('active');
-        setTimeout( function () {
-          $('.modal-vote__btns div').removeClass('active');
-        },100);
-    });
-
-    $('.modal-vote__btn-superlike').on('click', function() {
-      $('.modal-vote__img .img.next').addClass('clicked')
-        handleVote('superlike');
-        $(this).addClass('active');
-        setTimeout( function () {
-          $('.modal-vote__btns div').removeClass('active');
-        },100);
-    });
-
-    $('.modal-vote__btn-like').on('click', function() {
-      $('.modal-vote__img .img.next').addClass('clicked')
-        $(this).addClass('active');
-        handleVote('like');
-        setTimeout( function () {
-          $('.modal-vote__btns div').removeClass('active');
-        },100);
-    });
-  // Голосование END
-
   // KV Высота START
     function checkKvHeight() {
       const $kvCircles = $('.kv__circles');
@@ -416,14 +118,54 @@ $(document).ready(function(){
       slidesPerView: 'auto',
       spaceBetween: 0,
       navigation: {
-        nextEl: '.swipe-next',
-        prevEl: '.swipe-prev',
+        nextEl: '.jury .swipe-next',
+        prevEl: '.jury .swipe-prev',
       },
       breakpoints: {
         991: {
           slidesPerView: 'auto',
         },
       },
+    });
+  }
+
+  if ($('.what').length) {
+    const whatSliderThumbs = new Swiper('.what__slider-add', {
+      loop: false,
+      grabCursor: true,
+      slidesPerView: 'auto',
+      spaceBetween: 0,
+      centeredSlides: true,
+      slideToClickedSlide: true,
+      breakpoints: {
+        991: {
+          slidesPerView: 'auto',
+          spaceBetween: 0,
+        },
+      },
+    });
+
+    const whatSliderMain = new Swiper('.what__slider-main', {
+      loop: false,
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true
+      },
+      grabCursor: true,
+      slidesPerView: 1,
+      spaceBetween: 0,
+      navigation: {
+        nextEl: '.what .swipe-next',
+        prevEl: '.what .swipe-prev',
+      },
+      thumbs: {
+        swiper: whatSliderThumbs // Теперь whatSliderThumbs уже определена
+      }
+    });
+
+    // Дополнительная синхронизация (опционально)
+    whatSliderMain.on('slideChange', function() {
+      whatSliderThumbs.slideTo(whatSliderMain.activeIndex);
     });
   }
 
@@ -804,13 +546,28 @@ $(document).ready(function(){
           const isUpSelector = $selector.hasClass('nav-tabs__selector--up');
           const isDownSelector = $selector.hasClass('nav-tabs__selector--down');
 
+          // Находим соответствующие табы для этого селектора
+          let $targetTabs, $innerTabs;
+
+          if (isUpSelector) {
+            // Для верхнего селектора ищем табы в том же разделе nominations
+            $targetTabs = $selector.closest('.nominations').find('.nav-tabs');
+          } else if (isDownSelector) {
+            // Для нижнего селектора ищем внутренние табы в том же tab-pane
+            $innerTabs = $selector.closest('.tab-pane').find('.nav-tabs[id*="nominationsTabs_inn"]');
+          }
+
           // Открыть/закрыть список плавно
           $btn.on('click', function (e) {
             e.preventDefault();
+            e.stopPropagation();
             if ($list.is(':visible')) {
               $list.stop(true, true).slideUp(200);
               $selector.removeClass('open');
             } else {
+              // Закрываем другие открытые селекторы того же типа
+              $('.nav-tabs__selector.open').not($selector).removeClass('open')
+                  .find('.nav-tabs__selector--list').stop(true, true).slideUp(200);
               $list.stop(true, true).slideDown(200);
               $selector.addClass('open');
             }
@@ -819,12 +576,11 @@ $(document).ready(function(){
           // Клик по пункту списка
           $list.on('click', 'li', function () {
             const $clickedItem = $(this);
-            const tabId = $clickedItem.data('tab');
+            let tabId = $clickedItem.data('tab');
 
-            // Определяем какой тип таба активировать
-            if (isUpSelector) {
-              // Активируем основной таб
-              const $tabBtn = $('#' + tabId);
+            if (isUpSelector && $targetTabs.length) {
+              // Активируем основной таб в соответствующем разделе
+              const $tabBtn = $targetTabs.find('#' + tabId);
               if ($tabBtn.length) {
                 $tabBtn.trigger('click');
                 $btn.text($clickedItem.text());
@@ -833,9 +589,9 @@ $(document).ready(function(){
                 $list.stop(true, true).slideUp(200);
                 $selector.removeClass('open');
               }
-            } else if (isDownSelector) {
-              // Активируем внутренний таб
-              const $tabBtn = $('#' + tabId + '-tab');
+            } else if (isDownSelector && $innerTabs.length) {
+              // Для нижних селекторов data-tab содержит полный ID таба
+              const $tabBtn = $innerTabs.find('#' + tabId + '-tab');
               if ($tabBtn.length) {
                 $tabBtn.trigger('click');
                 $btn.text($clickedItem.text());
@@ -858,42 +614,47 @@ $(document).ready(function(){
           });
 
           // Инициализация текста и активного пункта
-          if (isUpSelector) {
-            const activeTabId = $('.nav-tabs .nav-link.active').attr('id');
-            const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
-            if ($activeLi.length) {
-              $btn.text($activeLi.text());
-              $list.find('li').removeClass('active');
-              $activeLi.addClass('active');
+          if (isUpSelector && $targetTabs.length) {
+            const activeTabId = $targetTabs.find('.nav-link.active').attr('id');
+            if (activeTabId) {
+              const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
+              if ($activeLi.length) {
+                $btn.text($activeLi.text());
+                $list.find('li').removeClass('active');
+                $activeLi.addClass('active');
+              }
             }
-          } else if (isDownSelector) {
-            const activeTabId = $('#nominationsTabs_inn-1 .nav-link.active').attr('id');
-            const $activeLi = $list.find(`li[data-tab="${activeTabId.replace('-tab', '')}"]`);
-            if ($activeLi.length) {
-              $btn.text($activeLi.text());
-              $list.find('li').removeClass('active');
-              $activeLi.addClass('active');
+          } else if (isDownSelector && $innerTabs.length) {
+            const activeTabId = $innerTabs.find('.nav-link.active').attr('id');
+            if (activeTabId) {
+              // Для нижних селекторов убираем суффикс -tab
+              const cleanTabId = activeTabId.replace('-tab', '');
+              const $activeLi = $list.find(`li[data-tab="${cleanTabId}"]`);
+              if ($activeLi.length) {
+                $btn.text($activeLi.text());
+                $list.find('li').removeClass('active');
+                $activeLi.addClass('active');
+              }
             }
           }
         }
 
-        // Инициализируем оба селектора
-        $('.nav-tabs__selector--up').each(function() {
+        // Инициализируем каждый селектор индивидуально
+        $('.nav-tabs__selector').each(function() {
           initSelector($(this));
         });
 
-        $('.nav-tabs__selector--down').each(function() {
-          initSelector($(this));
-        });
-
-        // Обработчик изменения основных табов для обновления верхнего селектора
+        // Обработчик изменения основных табов для обновления соответствующего верхнего селектора
         $('.nav-tabs .nav-link').on('shown.bs.tab', function (e) {
-          const activeTabId = $(e.target).attr('id');
-          const $upSelector = $('.nav-tabs__selector--up');
+          const $activeTab = $(e.target);
+          const activeTabId = $activeTab.attr('id');
+
+          // Находим верхний селектор в том же разделе nominations
+          const $upSelector = $activeTab.closest('.nominations').find('.nav-tabs__selector--up');
           const $list = $upSelector.find('.nav-tabs__selector--list');
           const $btn = $upSelector.find('.nav-tabs__selector--btn');
           const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
-          
+
           if ($activeLi.length) {
             $btn.text($activeLi.text());
             $list.find('li').removeClass('active');
@@ -901,14 +662,17 @@ $(document).ready(function(){
           }
         });
 
-        // Обработчик изменения внутренних табов для обновления нижнего селектора
-        $('#nominationsTabs_inn-1 .nav-link').on('shown.bs.tab', function (e) {
-          const activeTabId = $(e.target).attr('id').replace('-tab', '');
-          const $downSelector = $('.nav-tabs__selector--down');
+        // Обработчик изменения внутренних табов для обновления соответствующего нижнего селектора
+        $(document).on('shown.bs.tab', '.nav-tabs[id*="nominationsTabs_inn"] .nav-link', function (e) {
+          const $activeTab = $(e.target);
+          const activeTabId = $activeTab.attr('id').replace('-tab', '');
+
+          // Находим нижний селектор в том же tab-pane
+          const $downSelector = $activeTab.closest('.tab-pane').find('.nav-tabs__selector--down');
           const $list = $downSelector.find('.nav-tabs__selector--list');
           const $btn = $downSelector.find('.nav-tabs__selector--btn');
           const $activeLi = $list.find(`li[data-tab="${activeTabId}"]`);
-          
+
           if ($activeLi.length) {
             $btn.text($activeLi.text());
             $list.find('li').removeClass('active');

@@ -432,9 +432,9 @@
   }
   .nominations--short .tab-content .nav-tabs__selector { margin-bottom: 2rem; }
   .nominations--short .applications__list { margin: 0; }
-  .nominations--short .applications__list [class*='__block'] { margin-bottom: 0.5rem; padding: 0.5rem 0.5rem 1rem; width: 9.125rem; }
-  .nominations--short .applications__list [class*='__block'] .img { height: 5.4375rem; }
-  .nominations--short .applications__list [class*='__block'] .text { padding-top: 0.75rem; }
+  .nominations--short .applications__list [class*='__block'] { margin-bottom: 0.5rem; padding: 0.75rem 0.75rem 1.5rem; width: 100%; }
+  .nominations--short .applications__list [class*='__block'] .img { height: 11.875rem; }
+  .nominations--short .applications__list [class*='__block'] .text { padding-top: 1.25rem; }
   .nominations--short .applications__list [class*='__block'] .text h4:nth-of-type(1) { font-size: 1.25rem; }
   .jury {
     margin-bottom: 3.25rem;
@@ -556,7 +556,7 @@
     padding: 2.25rem 0 0;
   }
   .applications__list [class*='__block'] .text h4:nth-of-type(1) {
-    margin-bottom: .5rem;
+    margin-bottom: 0.75rem;
   }
   .applications__list [class*='__block'] .text small {
     margin-bottom: 1.625rem;
@@ -1008,6 +1008,47 @@
       & img { margin: 0 auto 0.5rem; width: 4.5rem; }
       & .btns { margin-top: 30vh; }
       & .btn { width: 100%; }
+    }
+  }
+
+  .what {
+    & .what__head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1rem;
+      & h2 { margin-bottom: 1.6875rem; }
+      & .what__controls {
+        position: relative;
+        & .swipe-arrow {
+          display: block;
+          position: relative;
+          margin: 0 0.5rem;
+          width: 2rem;
+          height: 2rem;
+        }
+      }
+    }
+    & .what__slider-main {
+      margin-bottom: 16px;
+      & .swiper-slide {
+        & img {
+          height: 150px;
+          border-radius: 16px;
+        }
+      }
+    }
+    & .what__slider-add {
+      & .swiper-slide {
+        margin: 0 8px;
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        & img {
+          border-radius: 8px;
+        }
+        &.swiper-slide-active { padding: 2px; border-width: 2px; }
+      }
     }
   }
 }
