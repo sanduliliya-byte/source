@@ -1045,7 +1045,7 @@
         height: 56px;
         border-radius: 8px;
         & img {
-          border-radius: 8px;
+          border-radius: 4px;
         }
         &.swiper-slide-active { padding: 2px; border-width: 2px; }
       }
