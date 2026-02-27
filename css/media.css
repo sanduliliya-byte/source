@@ -1012,6 +1012,7 @@
   }
 
   .what {
+    margin-bottom: 3.5rem;
     & .what__head {
       display: flex;
       flex-direction: column;
@@ -1030,24 +1031,24 @@
       }
     }
     & .what__slider-main {
-      margin-bottom: 16px;
+      margin-bottom: 1rem;
       & .swiper-slide {
         & img {
-          height: 150px;
-          border-radius: 16px;
+          height: 9.375rem;
+          border-radius: 1rem;
         }
       }
     }
     & .what__slider-add {
       & .swiper-slide {
-        margin: 0 8px;
-        width: 56px;
-        height: 56px;
-        border-radius: 8px;
+        margin: 0 0.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 0.5rem;
         & img {
-          border-radius: 4px;
+          border-radius: 0.25rem;
         }
-        &.swiper-slide-active { padding: 2px; border-width: 2px; }
+        &.swiper-slide-active { padding: 0.125rem; border-width: 0.125rem; }
       }
     }
   }

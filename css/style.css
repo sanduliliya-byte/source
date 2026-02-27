@@ -1776,6 +1776,7 @@ textarea.form-control.small {
 }
 
 .what {
+  margin-bottom: 8.25rem;
   & .what__head {
     position: relative;
     margin-bottom: 3.125rem;
@@ -1806,14 +1807,14 @@ textarea.form-control.small {
     }
   }
   & .what__slider-main {
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
     & .swiper-slide {
       & img {
         display: block;
         width: 100%;
-        height: 484px;
+        height: 30.25rem;
         object-fit: cover;
-        border-radius: 24px;
+        border-radius: 1.5rem;
       }
     }
   }
@@ -1822,20 +1823,20 @@ textarea.form-control.small {
     overflow: hidden;
     & .swiper-slide {
       display: block;
-      margin: 0 8px;
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
+      margin: 0 0.5rem;
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 1rem;
       transition: 0.3s;
       & img {
         display: block;
         width: 100%;
         height: 100%;
-        border-radius: 12px;
+        border-radius: 0.75rem;
         object-fit: cover;
         transition: 0.3s;
       }
-      &.swiper-slide-active { padding: 2px; border: 2px solid #000; }
+      &.swiper-slide-active { padding: 0.125rem; border: 0.125rem solid #000; }
     }
   }
 }
