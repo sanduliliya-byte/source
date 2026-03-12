@@ -1846,6 +1846,8 @@ textarea.form-control.small {
   100% { transform: translate(-50%, -50%) scale(1); }
 }
 
+.swiper-button-disabled { opacity: 0.25; pointer-events: none; }
+
 @media (min-width: 992px) {
   .header--white:hover { transform: translateY(0); }
 }
