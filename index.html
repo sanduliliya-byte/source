@@ -285,6 +285,49 @@
             </div>
         </div>
     </section>
+    <section class="what" id="what">
+        <div class="container">
+            <div class="row-">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="what__head">
+                        <h2>Как это было</h2>
+                        <div class="what__controls">
+                            <i class="swipe-arrow swipe-prev"></i>
+                            <i class="swipe-arrow swipe-next"></i>
+                        </div>
+                    </div>
+                    <div class="what__slider-main">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="img/temp/best/001.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/002.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/003.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/004.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/005.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/006.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/007.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/008.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/009.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/010.webp" alt=""></div>
+                        </div>
+                    </div>
+                    <div class="what__slider-add">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="img/temp/best/001.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/002.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/003.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/004.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/005.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/006.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/007.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/008.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/009.webp" alt=""></div>
+                            <div class="swiper-slide"><img src="img/temp/best/010.webp" alt=""></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     <section class="faq" id="faq">
         <div class="container">
             <div class="row-">
@@ -392,6 +435,26 @@
     </div>
 </div>
 
+<div class="modal fade modal-gallery" id="modal-popup-gallery" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-what" id="modal-popup-what" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+    <button class="modal-close" type="button" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.3/dist/lenis.min.js"></script>
 <script src="js/app/bootstrap.bundle.min.js"></script>
@@ -400,6 +463,61 @@
 <script src="js/app/select2.full.min.js"></script>
 <script src="js/app/swiper.js"></script>
 <script src="js/main.js?v=1"></script>
+
+<script>jQuery(function ($) {
+$(document).ready(function() {
+    $('.what__slider-main .swiper-slide img').on('click', function (e) {
+        e.stopPropagation();
+
+        var imgSrc = $(this).attr('src');
+        var imgAlt = $(this).attr('alt');
+
+        var modalBody = $('#modal-popup-what .modal-body');
+
+        modalBody.find('img').remove();
+
+        var newImg = $('<img>').attr({
+          src: imgSrc,
+          alt: imgAlt
+        });
+
+        modalBody.append(newImg);
+
+        var block = $(this).closest('.applications__block');
+        if (!block.is('[data-bs-toggle="modal"]')) {
+          $('#modal-popup-what').modal('show');
+          setTimeout(function() {
+            $('.modal-backdrop').addClass('what-backdrop');
+          }, 0);
+        }
+    });
+    $('.applications__block .img img').on('click', function (e) {
+        e.stopPropagation();
+
+        var imgSrc = $(this).attr('src');
+        var imgAlt = $(this).attr('alt');
+
+        var modalBody = $('#modal-popup-gallery .modal-body');
+
+        modalBody.find('img').remove();
+
+        var newImg = $('<img>').attr({
+          src: imgSrc,
+          alt: imgAlt
+        });
+
+        modalBody.append(newImg);
+
+        var block = $(this).closest('.applications__block');
+        if (!block.is('[data-bs-toggle="modal"]')) {
+          $('#modal-popup-gallery').modal('show');
+          setTimeout(function() {
+            $('.modal-backdrop').addClass('gallery-backdrop');
+          }, 0);
+        }
+    });
+});
+});</script>
 
 </body>
 </html>

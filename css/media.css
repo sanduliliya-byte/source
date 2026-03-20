@@ -917,6 +917,10 @@
 
   .modal-gallery img { width: 100%; height: auto; }
 
+  .modal-what .modal-dialog { max-width: 90vw; margin-top: 5vh; margin-top: 5svh; min-height: 0; height: 90vh; height: 90svh; }
+
+  .modal-what img { width: 100%; height: auto; }
+
   .page-404 {
     margin-bottom: 0;
     padding: 0 0 1.375rem;
@@ -1008,6 +1012,48 @@
       & img { margin: 0 auto 0.5rem; width: 4.5rem; }
       & .btns { margin-top: 30vh; }
       & .btn { width: 100%; }
+    }
+  }
+
+  .what {
+    margin-bottom: 3.5rem;
+    & .what__head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1rem;
+      & h2 { margin-bottom: 1.6875rem; }
+      & .what__controls {
+        position: relative;
+        & .swipe-arrow {
+          display: block;
+          position: relative;
+          margin: 0 0.5rem;
+          width: 2rem;
+          height: 2rem;
+        }
+      }
+    }
+    & .what__slider-main {
+      margin-bottom: 1rem;
+      & .swiper-slide {
+        & img {
+          height: 9.375rem;
+          border-radius: 1rem;
+        }
+      }
+    }
+    & .what__slider-add {
+      & .swiper-slide {
+        margin: 0 0.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 0.5rem;
+        & img {
+          border-radius: 0.25rem;
+        }
+        &.swiper-slide-active { padding: 0.125rem; border-width: 0.125rem; }
+      }
     }
   }
 }
