@@ -1488,6 +1488,8 @@ textarea.form-control.small {
 .modal-backdrop.show { opacity: 1; }
 .gallery-backdrop { background: #000; }
 .gallery-backdrop.show { opacity: 0.5; }
+.what-backdrop { background: #000; }
+.what-backdrop.show { opacity: 0.5; }
 .modal::before,
 .modal::after {
   content: '';
@@ -1592,6 +1594,51 @@ textarea.form-control.small {
 }
 
 .modal-gallery img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 90vh;
+  max-height: 90svh;
+  object-fit: contain;
+  pointer-events: auto;
+}
+
+.modal-what::before,
+.modal-what::after { display: none; }
+
+.modal-what { background: rgba(0, 0, 0, 0) !important; }
+
+.modal-what .modal-dialog { max-width: 60vw; height: calc(100% - var(--bs-modal-margin) * 2); }
+
+.modal-what .modal-content {
+  height: 100%;
+  background: rgba(0, 0, 0, 0);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.modal-what .modal-close {
+  top: 2rem;
+  right: 2rem;
+  width: 2rem;
+  height: 2rem;
+  background: url('../img/svg/close-2-w.svg') no-repeat 50%/contain;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-what .modal-body {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  height: 100%;
+}
+
+.modal-what img {
   display: block;
   margin: 0 auto;
   width: auto;
@@ -1821,6 +1868,9 @@ textarea.form-control.small {
   & .what__slider-add {
     position: relative;
     overflow: hidden;
+    & .swiper-wrapper {
+      justify-content: flex-end;
+    }
     & .swiper-slide {
       display: block;
       margin: 0 0.5rem;
@@ -1836,7 +1886,7 @@ textarea.form-control.small {
         object-fit: cover;
         transition: 0.3s;
       }
-      &.swiper-slide-active { padding: 0.125rem; border: 0.125rem solid #000; }
+      &.swiper-slide-thumb-active { padding: 0.125rem; border: 0.125rem solid #000; }
     }
   }
 }

@@ -135,8 +135,10 @@ $(document).ready(function(){
       grabCursor: true,
       slidesPerView: 'auto',
       spaceBetween: 0,
-      centeredSlides: true,
+      centeredSlides: false,
       slideToClickedSlide: true,
+      watchSlidesProgress: true,
+      watchSlidesVisibility: true,
       breakpoints: {
         991: {
           slidesPerView: 'auto',
